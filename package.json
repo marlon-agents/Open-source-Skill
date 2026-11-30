@@ -1,7 +1,7 @@
 {
   "name": "open-source-skill",
-  "version": "0.1.0",
-  "description": "OpenSkill — Curated Top 50 Open-Source AI Agent Skill Repositories Store powered by GitHub metrics and transparent weighted scoring",
+  "version": "0.2.0",
+  "description": "OpenSkill Store — 100% Rust Web (WASM) + Tauri 2.0 Desktop store for the Top 150 security-audited open-source AI Agent Skill repositories",
   "homepage": "https://marlonferreira1800-hue.github.io/Open-source-Skill/",
   "repository": {
     "type": "git",
@@ -14,23 +14,34 @@
   "keywords": [
     "open-source",
     "openskill",
+    "rust",
+    "wasm",
+    "tauri",
     "ai-agents",
     "agent-skills",
     "skill-md",
     "claude-skills",
     "codex-skills",
     "gemini-skills",
-    "cursor-skills",
     "mcp"
   ],
   "type": "module",
   "scripts": {
-    "dev": "vite --port 1421",
-    "build": "vite build && node scripts/copy-assets.mjs",
+    "wasm:build": "node scripts/build-wasm.mjs",
+    "dev": "vite",
+    "build": "node scripts/build-wasm.mjs && vite build && node scripts/copy-assets.mjs",
     "preview": "vite preview --port 4173",
-    "catalog:update": "node scripts/fetch-top50.mjs"
+    "tauri": "tauri",
+    "tauri:dev": "tauri dev",
+    "tauri:build": "tauri build",
+    "icons:generate": "python scripts/gen-icons.py",
+    "catalog:update": "node scripts/fetch-top150.mjs"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.0.0"
   },
   "devDependencies": {
+    "@tauri-apps/cli": "^2.0.0",
     "vite": "^8.4.0"
   },
   "engines": {

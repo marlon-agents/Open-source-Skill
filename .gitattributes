@@ -1,0 +1,14 @@
+* text=auto eol=lf
+*.png binary
+*.ico binary
+*.mp4 binary
+*.gif binary
+*.wasm binary
+docs/media/* binary
+docs/screenshots/* binary
+
+# Exclude generated snapshots, lockfiles, and WASM glue from GitHub Linguist stats
+data/*.json linguist-generated=true
+web/pkg/* linguist-generated=true
+package-lock.json linguist-generated=true
+Cargo.lock linguist-generated=true

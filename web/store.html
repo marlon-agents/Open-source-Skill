@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenSkill Store — Top 150 Open-Source AI Agent Skills</title>
+    <meta name="description" content="Curated Top 150 Open-Source AI Agent Skill repositories on GitHub — ranked by real Stars, Forks, Contributors, Trust, and Security Audit (5-Factor / 6-Gate). 100% Rust WebAssembly + Tauri 2.0 Desktop.">
+    <meta name="keywords" content="openskill, agent skills, SKILL.md, claude skills, codex skills, gemini skills, cursor skills, mcp, rust, wasm, tauri, open source">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="OpenSkill Store — Top 150 Open-Source AI Agent Skills">
+    <meta property="og:description" content="Discover, security-audit, stack, and 1-click install the Top 150 open-source AI agent skill repositories on GitHub.">
+    <meta property="og:url" content="https://marlonferreira1800-hue.github.io/Open-source-Skill/store.html">
+    <meta property="og:image" content="./assets/social-preview.png">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="OpenSkill Store — Top 150 Open-Source AI Agent Skills">
+    <meta name="twitter:description" content="100% Rust WASM & Desktop storefront for the Top 150 AI agent skills with 5-factor security scoring.">
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/openskill-mark.svg">
+    <link rel="stylesheet" href="./styles/store.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="store-root">
+        <div class="boot-splash">
+            <img src="./assets/icons/openskill-mark.svg" alt="OpenSkill" width="36" height="36">
+            <div class="spinner"></div>
+            <p>Booting OpenSkill Store (Rust / WebAssembly)...</p>
+        </div>
+    </div>
+
+    <script type="module">
+        const m = await import(/* @vite-ignore */ new URL('./pkg/openskill_web.js', document.baseURI).href);
+        await m.default();
+        m.boot_store();
+    </script>
+</body>
+</html>

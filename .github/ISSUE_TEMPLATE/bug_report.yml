@@ -1,0 +1,38 @@
+name: Bug Report
+description: Report a bug in OpenSkill Store (Web WASM, Landing Page, Desktop App, or Catalog)
+title: "[bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Affected Surface
+      options:
+        - Web Storefront (WASM)
+        - Product Landing Page
+        - Desktop App (Tauri 2.0)
+        - Top 150 Catalog / Scoring Pipeline
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: Clear and concise description of the bug.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to Reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: OS & Browser / App Version
+      placeholder: "e.g., Windows 11, Chrome 131 / OpenSkill Desktop v0.2.0"

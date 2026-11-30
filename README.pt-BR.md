@@ -2,91 +2,118 @@
 
 <img src="web/assets/icons/openskill-wordmark.svg" alt="OPENSKILL" height="52">
 
-# Open-Source Skill Store (OpenSkill)
+# OpenSkill Store (Open-Source Skill)
 
 🇺🇸 [English](README.md) · 🇧🇷 **Português (BR)**
 
 [![CI](https://github.com/marlonferreira1800-hue/Open-source-Skill/actions/workflows/ci.yml/badge.svg)](https://github.com/marlonferreira1800-hue/Open-source-Skill/actions/workflows/ci.yml)
 [![Pages](https://github.com/marlonferreira1800-hue/Open-source-Skill/actions/workflows/pages.yml/badge.svg)](https://github.com/marlonferreira1800-hue/Open-source-Skill/actions/workflows/pages.yml)
+[![Release](https://img.shields.io/github/v/release/marlonferreira1800-hue/Open-source-Skill?label=release%20desktop)](https://github.com/marlonferreira1800-hue/Open-source-Skill/releases)
+[![100% Rust WASM + Tauri 2.0](https://img.shields.io/badge/100%25%20Rust-WASM%20%2B%20Tauri%202.0-a3e635.svg)](docs/ARCHITECTURE.md)
+[![Top 150 Auditado](https://img.shields.io/badge/cat%C3%A1logo-Top%20150%20Skills-a3e635.svg)](docs/CATALOG_AUDIT.md)
 [![Licença: MIT](https://img.shields.io/badge/license-MIT-a3e635.svg)](LICENSE)
-[![Top 50 Curado](https://img.shields.io/badge/cat%C3%A1logo-Top%2050%20Skills-a3e635.svg)](docs/CATALOG_AUDIT.md)
 
-**Loja open-source curada com os Top 50 repositórios de AI Agent Skills do GitHub.**  
-Descubra, compare, audite e instale pacotes `SKILL.md` e registros de skills para Claude Code, Codex, Gemini, Cursor, Antigravity e fluxos MCP — com métricas reais da API do GitHub e um ranking ponderado transparente em 5 barreiras.
+**A loja open-source 100% em Rust com os Top 150 repositórios auditados de AI Agent Skills do GitHub.**  
+Descubra, audite, compare e instale pacotes `SKILL.md` e registros de skills para **Claude Code, Codex, Gemini, Cursor, Antigravity e MCP** — construída com **Rust → WebAssembly (`openskill-web`)** na web e **Tauri 2.0 (`openskill-store`)** no desktop.
 
-[**Loja Web ao Vivo (GitHub Pages)**](https://marlonferreira1800-hue.github.io/Open-source-Skill/) · [**Relatório de Auditoria**](docs/CATALOG_AUDIT.md) · [**Arquitetura Técnica**](docs/ARCHITECTURE.md)
+[**Landing Page ao Vivo**](https://marlonferreira1800-hue.github.io/Open-source-Skill/) · [**Abrir Loja Top 150**](https://marlonferreira1800-hue.github.io/Open-source-Skill/store.html) · [**Releases Desktop**](https://github.com/marlonferreira1800-hue/Open-source-Skill/releases) · [**Auditoria do Catálogo**](docs/CATALOG_AUDIT.md) · [**Arquitetura**](docs/ARCHITECTURE.md) · [**Política de Segurança**](SECURITY.md)
 
 </div>
 
 ---
 
-## Por que o OpenSkill?
+## Demo
 
-- **Top 50 ranqueado com dados reais do GitHub:** [`scripts/fetch-top50.mjs`](scripts/fetch-top50.mjs) avaliou **364 candidatos**, aprovou **273** nas 5 barreiras de curadoria (**91 rejeitados**) e selecionou os **Top 50** repositórios de skills open-source — somando **4,22M+ estrelas**, **476K+ forks** e **7.733 contribuidores** (scores de **98,0 → 72,9**).
-- **Score composto transparente (0–100):** cada repositório expõe o `score_breakdown` completo em 4 pilares — **Estrelas (30%)**, **Forks (20%)**, **Contribuições e Atividade (30%)** e **Confiança e Qualidade de Skill (20%)** — definidos em [`data/curation-policy.json`](data/curation-policy.json).
-- **Carregamento instantâneo sem gastar rate limit + busca ao vivo:** carrega primeiro os snapshots locais [`data/catalog-seed.json`](data/catalog-seed.json) e [`data/categories.json`](data/categories.json) (com fallback para `raw.githubusercontent`), além de busca ao vivo no GitHub (pressionando `Enter` na busca) e suporte opcional a token pessoal do GitHub salvo em `localStorage`.
-- **My Stack e exportação de script CLI:** salve skills favoritas na aba persistente `MY STACK (N)` e exporte um script pronto (`.sh` ou `.ps1`) com comandos `npx skills add` em um clique.
-- **Inspecione antes de instalar:** o modal de detalhes exibe barras visuais de **Score Breakdown**, agentes compatíveis, flags de segurança/curadoria e comandos copiáveis (`npx skills add`, `git clone` e instalação manual em `.claude/skills`, `.gemini/skills` e `.agents/skills`).
-- **Frontend estático seguro e leve:** Vite + JavaScript vanilla modular sem frameworks pesados, com sanitização estrita contra XSS (`esc()`) para metadados externos do GitHub e validação de URLs (`safeUrl()`).
+![Demo do OpenSkill Store](docs/media/demo.gif)
 
-## Snapshot do Top 10 (Auditoria Real)
+**Vídeo Showcase Completo (1440×900 · 30fps):** [`docs/media/openskill-store-showcase.mp4`](docs/media/openskill-store-showcase.mp4) · **Social Preview:** [`docs/media/social-preview.png`](docs/media/social-preview.png)
 
-A lista completa dos 50 repositórios e o resumo das rejeições por barreira estão em [`docs/CATALOG_AUDIT.md`](docs/CATALOG_AUDIT.md).
+---
 
-| Posição | Repositório | Categoria | Score | Estrelas | Forks | Contribs | Licença |
-| ---: | :--- | :--- | ---: | ---: | ---: | ---: | :--- |
-| `#01` | [`affaan-m/ECC`](https://github.com/affaan-m/ECC) | Coding & Dev | **98.0** | 313.532 | 46.030 | 547 | `MIT` |
-| `#02` | [`morluto/rea`](https://github.com/morluto/rea) | Coding & Dev | **97.4** | 484.615 | 117.508 | 485 | `MIT` |
-| `#03` | [`Graphify-Labs/graphify`](https://github.com/Graphify-Labs/graphify) | Coding & Dev | **92.8** | 155.382 | 14.967 | 450 | `Apache-2.0` |
-| `#04` | [`nextlevelbuilder/ui-ux-pro-max-skill`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Design & Frontend | **91.8** | 156.318 | 16.481 | 131 | `MIT` |
-| `#05` | [`thedotmack/claude-mem`](https://github.com/thedotmack/claude-mem) | Agents & Orchestration | **91.5** | 120.859 | 10.525 | 420 | `Apache-2.0` |
-| `#06` | [`nexu-io/open-design`](https://github.com/nexu-io/open-design) | Design & Frontend | **90.4** | 110.376 | 12.448 | 456 | `Apache-2.0` |
-| `#07` | [`heygen-com/hyperframes`](https://github.com/heygen-com/hyperframes) | Design & Frontend | **88.9** | 93.280 | 8.725 | 158 | `Apache-2.0` |
-| `#08` | [`sickn33/agentic-awesome-skills`](https://github.com/sickn33/agentic-awesome-skills) | Agents & Orchestration | **86.8** | 50.608 | 7.338 | 558 | `MIT` |
-| `#09` | [`DietrichGebert/ponytail`](https://github.com/DietrichGebert/ponytail) | Coding & Dev | **86.7** | 202.174 | 11.539 | 133 | `MIT` |
-| `#10` | [`addyosmani/agent-skills`](https://github.com/addyosmani/agent-skills) | Coding & Dev | **86.6** | 121.576 | 12.648 | 107 | `MIT` |
+## Por que o OpenSkill Store?
 
-## Metodologia de Curadoria (5 Barreiras) e Pontuação
+- **Top 150 skills auditadas com dados reais do GitHub:** [`scripts/fetch-top150.mjs`](scripts/fetch-top150.mjs) avaliou **429 candidatos** via GitHub GraphQL e REST APIs, aprovou **235** em todas as **6 Barreiras de Curadoria e Segurança** (**194 rejeitados**) e ranqueou os **Top 150** repositórios nas **8 categorias** — somando **5,30M+ estrelas**, **582K+ forks** e **11.320 contribuidores** (scores **97,3 → 55,0**).
+- **Barreira 6 de Segurança e Cadeia de Suprimentos:** cada skill recebe um Score de Segurança auditável (`0–100`, média **86,8/100**) e selo de tier — **76 `VERIFIED` (85+)**, **71 `AUDITED` (70–84)** e **3 `STANDARD` (55–69)** — com checklist de 7 itens (`OSI License`, `SECURITY.md`, `No Root Binaries`, `Inspectable Source`, `Active Maintenance`, `Tagged Releases`, `Established Owner`).
+- **100% Rust na Web (WASM) + Desktop Nativo (Tauri 2.0):** zero lógica de aplicação em JavaScript. Tanto a landing page (`web/index.html`) quanto a loja Top 150 (`web/store.html`) compilam de Rust (`crates/openskill-web`) via `wasm-bindgen`, compartilhando modelos, filtros, ordenação e exportação de scripts (`crates/openskill-core`) com o app desktop nativo (`src-tauri`).
+- **Scanner de Segurança em Rust & Instalador 1-Clique no Desktop:** o app Tauri 2.0 baixa zipballs do GitHub em diretório temporário isolado, bloqueia ataques **Zip-Slip** e symlinks, sinaliza binários compilados (`.exe`, `.dll`, `.msi`, `.so`, `.dylib`, `.bat`), varre scripts em busca de padrões perigosos (`curl | sh`, `Invoke-Expression`, `eval(atob`), gera hash determinístico **SHA-256 do manifesto** e instala atomicamente nos alvos escolhidos (`~/.openskill/skills`, `~/.gemini/config/skills`, `~/.claude/skills`, `~/.agents/skills`).
+- **Inicialização instantânea + My Stack:** catálogo offline-first via [`data/catalog-seed.json`](data/catalog-seed.json), busca ao vivo no GitHub com token opcional, aba persistente `MY STACK (N)` e exportação em 1 clique de scripts `.sh` / `.ps1` com `npx skills add`.
 
-Documentada em [`data/curation-policy.json`](data/curation-policy.json):
+---
 
-1. **Barreira 1 — Popularidade e Maturidade:** `>= 200` estrelas, `>= 10` forks, idade do repositório `>= 30` dias e conta do autor `>= 90` dias.
-2. **Barreira 2 — Manutenção Ativa e Comunidade:** não-fork, não-arquivado, não-desabilitado, push nos últimos `240` dias e `>= 1` contribuidor.
-3. **Barreira 3 — Higiene de Licença e Segurança:** licença OSI/aprovada (ou organização canônica verificada) e zero indicadores de malware, bypass ou spam.
-4. **Barreira 4 — Estrutura de Skill Verificada:** árvore Git contendo `SKILL.md`, diretórios `skills/`, manifestos (`.claude-plugin`, `skills.json`) ou CLI/registro verificado de skills.
-5. **Barreira 5 — Ranking Composto e Diversidade:** score `0–100` com limite máximo de `14` repositórios por categoria:
-   - **Estrelas (30%):** escala logarítmica de `stargazers_count`
-   - **Forks (20%):** escala logarítmica de `forks_count`
-   - **Contribuições e Atividade (30%):** contribuidores em escala log (45 pts) + commits nos últimos 90 dias (25 pts) + recência do último push (20 pts) + engajamento em watchers/issues (10 pts)
-   - **Confiança e Qualidade de Skill (20%):** licença OSI/aprovada (25 pts) + estrutura `SKILL.md`/manifesto verificada (30 pts) + maturidade do repositório (20 pts) + `SECURITY.md`, governança e documentação (25 pts)
+## Screenshots
 
-### Distribuição por Categoria (8 Categorias Oficiais)
+Capturas reais do bundle de produção 100% Rust/WASM ([`docs/screenshots/`](docs/screenshots/)).
 
-`Agents & Orchestration` (13) · `Coding & Dev` (11) · `Design & Frontend` (8) · `Data & AI` (5) · `Docs & Content` (5) · `Productivity & Browser` (5) · `Security & Audit` (3) · `DevOps & Cloud` (0 no snapshot Top 50 atual, suportada na taxonomia e busca ao vivo).
+| Landing Page Hero & Telemetria Top 150 | Ranking 5 Fatores & 6 Barreiras de Segurança |
+| :---: | :---: |
+| ![Landing Page Hero](docs/screenshots/01-landing-hero.png) | ![Segurança e Desktop](docs/screenshots/02-landing-security-desktop.png) |
+
+| Loja Top 150 & Filtros por Tier de Segurança | Modal de Detalhes & Checklist de Segurança (7 Itens) |
+| :---: | :---: |
+| ![Loja Top 150](docs/screenshots/03-store-top150.png) | ![Detalhes da Skill](docs/screenshots/04-skill-detail-security.png) |
+
+| Modal de Metodologia (5 Fatores & 6 Barreiras) | Visualização Mobile Responsiva (`390px`) |
+| :---: | :---: |
+| ![Metodologia](docs/screenshots/05-methodology-gates.png) | ![Versão Mobile](docs/screenshots/06-mobile-responsive.png) |
+
+---
+
+## Snapshot do Top 10 (Auditoria Real v2.0.0)
+
+O ranking completo dos 150 repositórios e o resumo das rejeições estão em [`docs/CATALOG_AUDIT.md`](docs/CATALOG_AUDIT.md).
+
+| Pos. | Repositório | Categoria | Composto | Segurança | Estrelas | Forks | Contribs | Licença |
+| ---: | :--- | :--- | ---: | :--- | ---: | ---: | ---: | :--- |
+| `#001` | [`morluto/rea`](https://github.com/morluto/rea) | Coding & Dev | **97.3** | `VERIFIED` (100) | 484.659 | 117.517 | 485 | `MIT` |
+| `#002` | [`Graphify-Labs/graphify`](https://github.com/Graphify-Labs/graphify) | Coding & Dev | **94.8** | `VERIFIED` (100) | 155.401 | 14.968 | 450 | `Apache-2.0` |
+| `#003` | [`affaan-m/ECC`](https://github.com/affaan-m/ECC) | Coding & Dev | **94.3** | `VERIFIED` (85) | 313.567 | 46.033 | 547 | `MIT` |
+| `#004` | [`career-ops-hq/career-ops`](https://github.com/career-ops-hq/career-ops) | Productivity & Browser | **93.2** | `VERIFIED` (100) | 85.753 | 15.663 | 717 | `MIT` |
+| `#005` | [`nextlevelbuilder/ui-ux-pro-max-skill`](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill) | Design & Frontend | **93.0** | `VERIFIED` (100) | 156.331 | 16.484 | 131 | `MIT` |
+| `#006` | [`thedotmack/claude-mem`](https://github.com/thedotmack/claude-mem) | Agents & Orchestration | **92.5** | `VERIFIED` (100) | 120.871 | 10.526 | 420 | `Apache-2.0` |
+| `#007` | [`heygen-com/hyperframes`](https://github.com/heygen-com/hyperframes) | Design & Frontend | **90.3** | `VERIFIED` (100) | 93.303 | 8.726 | 158 | `Apache-2.0` |
+| `#008` | [`nexu-io/open-design`](https://github.com/nexu-io/open-design) | Design & Frontend | **89.5** | `AUDITED` (80) | 110.384 | 12.448 | 456 | `Apache-2.0` |
+| `#009` | [`obra/superpowers`](https://github.com/obra/superpowers) | Coding & Dev | **88.3** | `AUDITED` (80) | 330.671 | 29.472 | 44 | `MIT` |
+| `#010` | [`mvanhorn/last30days-skill`](https://github.com/mvanhorn/last30days-skill) | Data & AI | **87.7** | `VERIFIED` (100) | 78.129 | 7.027 | 198 | `MIT` |
+
+---
+
+## Metodologia de 5 Fatores e 6 Barreiras de Segurança
+
+Definida em [`data/curation-policy.json`](data/curation-policy.json) (v2):
+
+- **Fórmula Ponderada (0–100):** **Estrelas (`25%`)**, **Forks (`15%`)**, **Contribuições e Atividade (`25%`)**, **Confiança e Proveniência (`15%`)** e **Higiene de Segurança (`20%`)**.
+- **6 Barreiras Obrigatórias:** (1) Popularidade & Adoção, (2) Licença Open-Source & Integridade, (3) Manutenção Ativa & Saúde de Contribuições, (4) Relevância no Ecossistema de Skills, (5) Confiança & Proveniência e (6) **Segurança & Cadeia de Suprimentos (`security_score >= 55`)**.
+- **Distribuição por Categoria (todas as 8 preenchidas):** `Agents & Orchestration` (32) · `Design & Frontend` (26) · `Coding & Dev` (23) · `Security & Audit` (18) · `Docs & Content` (16) · `Productivity & Browser` (15) · `Data & AI` (11) · `DevOps & Cloud` (9).
+
+---
 
 ## Executando Localmente
 
-Pré-requisitos: **Node.js** `20.19+` ou `22+`.
+Pré-requisitos: **Rust** (stable + `wasm32-unknown-unknown`), **Node.js** (`20.19+` ou `22+`), **`wasm-bindgen-cli` `0.2.130`** e [pré-requisitos do Tauri 2.0](https://v2.tauri.app/start/prerequisites/) para builds desktop.
 
 ```bash
+rustup target add wasm32-unknown-unknown
 npm install
-npm run dev            # Sobe o servidor Vite em http://localhost:1421 (servindo /data/*.json localmente)
-npm run build          # Gera o build em dist/ e copia assets e data/*.json
-npm run preview        # Visualiza o bundle de produção em http://localhost:4173
+npm run build          # Compila Rust WASM + bundle Vite multipágina em dist/
+npm run dev            # Servidor local em http://localhost:1421
+npm run preview        # Prévia de produção em http://localhost:4173
+npm run tauri:dev      # Executa o app desktop nativo 100% Rust (Tauri 2.0)
+npm run tauri:build    # Gera instaladores desktop
 ```
 
-### Atualizando o Catálogo Top 50
-
-Requer um token do GitHub via variável `GITHUB_TOKEN` ou sessão autenticada do `gh` CLI:
+### Testes e Atualização do Catálogo
 
 ```bash
-npm run catalog:update
+cargo test --workspace                 # Testes unitários do openskill-core e src-tauri
+npm run catalog:update                 # Reexecuta scripts/fetch-top150.mjs (requer GITHUB_TOKEN ou gh auth)
 ```
 
-O script [`scripts/fetch-top50.mjs`](scripts/fetch-top50.mjs) reavalia os candidatos na API do GitHub e atualiza `data/curated.json`, `data/catalog-seed.json` e `docs/CATALOG_AUDIT.md`.
+---
 
-## Documentação e Licença
+## Documentação, Segurança e Comunidade
 
-- Arquitetura técnica: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
-- Auditoria completa do Top 50: [`docs/CATALOG_AUDIT.md`](docs/CATALOG_AUDIT.md)
-- Licença: [MIT](LICENSE)
+- Arquitetura Técnica: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md)
+- Guia de Releases: [`docs/RELEASING.md`](docs/RELEASING.md)
+- Política de Segurança: [`SECURITY.md`](SECURITY.md)
+- Contribuindo: [`CONTRIBUTING.pt-BR.md`](CONTRIBUTING.pt-BR.md) · [English](CONTRIBUTING.md)
+- Changelog: [`CHANGELOG.md`](CHANGELOG.md) · Código de Conduta: [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md) · Licença: [MIT](LICENSE)

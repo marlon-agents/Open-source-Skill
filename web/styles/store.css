@@ -1,4 +1,4 @@
-/* ===== OPENSKILL — TOP 50 AI AGENT SKILLS STORE — ORGANIC DARK THEME ===== */
+/* ===== OPENSKILL STORE v2.0 — 100% RUST WASM + TAURI — ORGANIC DARK THEME ===== */
 
 *,
 *::before,
@@ -98,11 +98,24 @@ body {
     display: none !important;
 }
 
+.boot-splash {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
 /* ===== ROW 1: BRAND & SYSTEM HEADER ===== */
 .top-brand-bar {
     height: var(--header-row1-h);
     background-color: var(--bg-canvas);
     border-bottom: 1px solid var(--border-hairline);
+    border-radius: 0;
     padding: 0 20px;
     display: flex;
     align-items: center;
@@ -117,6 +130,31 @@ body {
     align-items: center;
     gap: 12px;
     min-width: 0;
+}
+
+.back-landing-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 26px;
+    padding: 0 9px;
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-hairline);
+    color: var(--text-secondary);
+    text-decoration: none;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.back-landing-link:hover {
+    background-color: var(--bg-hover);
+    color: var(--accent-brand);
+    border-color: var(--accent-brand-border);
 }
 
 .brand-logo {
@@ -152,6 +190,18 @@ body {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+}
+
+.desktop-mode-badge {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--contrast-fg);
+    background-color: var(--accent-brand);
+    padding: 2px 7px;
+    white-space: nowrap;
 }
 
 .brand-right {
@@ -210,11 +260,12 @@ body {
     min-height: var(--header-row2-h);
     background-color: var(--bg-canvas);
     border-bottom: 1px solid var(--border-hairline);
+    border-radius: 0;
     padding: 10px 20px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
+    gap: 10px;
     flex-wrap: wrap;
     position: sticky;
     top: var(--header-row1-h);
@@ -225,6 +276,7 @@ body {
     display: flex;
     align-items: center;
     gap: 8px;
+    flex-wrap: wrap;
 }
 
 .controls-right {
@@ -244,7 +296,7 @@ body {
 
 .tab-btn {
     height: 34px;
-    padding: 0 14px;
+    padding: 0 13px;
     background-color: transparent;
     color: var(--text-secondary);
     border: none;
@@ -307,7 +359,7 @@ body {
 /* High-Contrast White Button */
 .btn-contrast {
     height: 34px;
-    padding: 0 14px;
+    padding: 0 13px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -335,7 +387,7 @@ body {
     cursor: not-allowed;
 }
 
-/* Sort Group */
+/* Select Groups (Sort / Security / Desktop Target) */
 .sort-group {
     height: 34px;
     display: inline-flex;
@@ -351,13 +403,14 @@ body {
     font-weight: 600;
     letter-spacing: 0.08em;
     color: var(--text-tertiary);
-    padding: 0 10px;
+    padding: 0 9px;
     border-right: 1px solid var(--border-hairline);
     border-radius: 0;
     height: 100%;
     display: inline-flex;
     align-items: center;
     user-select: none;
+    white-space: nowrap;
 }
 
 .sort-select {
@@ -366,7 +419,7 @@ body {
     color: var(--text-primary);
     border: none;
     border-radius: 0;
-    padding: 0 10px;
+    padding: 0 9px;
     font-family: var(--font-mono);
     font-size: 11px;
     cursor: pointer;
@@ -405,7 +458,7 @@ body {
     font-family: var(--font-mono);
     font-size: 11px;
     color: var(--text-primary);
-    width: 210px;
+    width: 195px;
 }
 
 .search-box input::placeholder {
@@ -463,16 +516,45 @@ body {
     color: var(--contrast-fg);
 }
 
-/* ===== STATUS BAR ===== */
+/* ===== STATUS & PROGRESS BAR ===== */
 .status-bar {
     background-color: var(--bg-surface);
     border-bottom: 1px solid var(--border-hairline);
+    border-radius: 0;
     padding: 7px 20px;
     font-family: var(--font-mono);
     font-size: 11px;
     letter-spacing: 0.04em;
     color: var(--accent-brand);
     text-align: center;
+}
+
+.install-progress-bar {
+    background-color: #111b12;
+    border-bottom: 1px solid var(--accent-brand-border);
+    border-radius: 0;
+    padding: 8px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-primary);
+}
+
+.install-progress-track {
+    flex: 0 1 260px;
+    height: 6px;
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-hairline);
+    overflow: hidden;
+}
+
+.install-progress-fill {
+    height: 100%;
+    background-color: var(--accent-brand);
+    transition: width 0.2s ease;
 }
 
 /* ===== MAIN CONTENT & CATEGORY FILTER BAR ===== */
@@ -483,7 +565,12 @@ body {
 }
 
 .category-bar {
-    margin-bottom: 16px;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
 }
 
 .category-pills {
@@ -491,6 +578,7 @@ body {
     align-items: center;
     gap: 6px;
     flex-wrap: wrap;
+    flex: 1;
 }
 
 .category-pill {
@@ -528,6 +616,48 @@ body {
 .category-pill-count {
     opacity: 0.72;
     font-size: 9px;
+}
+
+/* Security Tier Filter Pills */
+.security-filter-group {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--border-hairline);
+    background-color: var(--bg-surface);
+    overflow: hidden;
+}
+
+.sec-filter-btn {
+    height: 28px;
+    padding: 0 9px;
+    background-color: transparent;
+    color: var(--text-secondary);
+    border: none;
+    border-right: 1px solid var(--border-hairline);
+    border-radius: 0;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.sec-filter-btn:last-child {
+    border-right: none;
+}
+
+.sec-filter-btn:hover:not(.active) {
+    background-color: var(--bg-hover);
+    color: var(--text-primary);
+}
+
+.sec-filter-btn.active {
+    background-color: var(--accent-brand-dim);
+    color: var(--accent-brand);
+    font-weight: 700;
 }
 
 .app-section {
@@ -601,7 +731,7 @@ body {
     padding: 15px;
     display: flex;
     flex-direction: column;
-    gap: 11px;
+    gap: 10px;
     cursor: pointer;
     transition: background-color 0.12s ease;
     min-width: 0;
@@ -632,12 +762,14 @@ body {
     background-color: var(--bg-hover);
 }
 
-.app-card.in-stack {
+.app-card.in-stack,
+.app-card.is-installed {
     background-color: var(--bg-stacked);
     border-top-color: var(--accent-brand);
 }
 
-.app-card.in-stack:hover {
+.app-card.in-stack:hover,
+.app-card.is-installed:hover {
     background-color: var(--bg-stacked-hover);
 }
 
@@ -681,6 +813,42 @@ body {
     border-color: rgba(6, 182, 212, 0.35);
 }
 
+/* Security Tier Badges */
+.tier-badge {
+    font-family: var(--font-mono);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    white-space: nowrap;
+    border: 1px solid var(--border-hairline);
+}
+
+.tier-badge--verified {
+    color: var(--accent-brand);
+    background-color: var(--accent-brand-dim);
+    border-color: var(--accent-brand-border);
+}
+
+.tier-badge--audited {
+    color: var(--accent-cyan);
+    background-color: rgba(6, 182, 212, 0.1);
+    border-color: rgba(6, 182, 212, 0.35);
+}
+
+.tier-badge--standard {
+    color: var(--text-secondary);
+    background-color: var(--bg-canvas);
+    border-color: var(--border-strong);
+}
+
+.tier-badge--installed {
+    color: var(--accent-green);
+    background-color: rgba(34, 197, 94, 0.12);
+    border-color: rgba(34, 197, 94, 0.38);
+}
+
 .category-chip {
     font-family: var(--font-mono);
     font-size: 9px;
@@ -694,7 +862,7 @@ body {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-    max-width: 140px;
+    max-width: 130px;
 }
 
 .github-link-btn {
@@ -827,7 +995,7 @@ body {
     color: var(--accent-brand);
 }
 
-/* Tags Row (License + Skill Count + Agents) */
+/* Tags Row */
 .skill-tags-row {
     display: flex;
     align-items: center;
@@ -1005,6 +1173,17 @@ body {
     border-color: #bef264;
 }
 
+.btn-danger {
+    background-color: rgba(239, 68, 68, 0.12);
+    color: var(--accent-red);
+    border-color: rgba(239, 68, 68, 0.35);
+}
+
+.btn-danger:hover:not(:disabled) {
+    background-color: rgba(239, 68, 68, 0.22);
+    border-color: var(--accent-red);
+}
+
 .btn-secondary,
 .btn-outline {
     background-color: transparent;
@@ -1132,7 +1311,7 @@ body {
 
 .modal-large {
     width: 92%;
-    max-width: 900px;
+    max-width: 920px;
 }
 
 .modal-content {
@@ -1147,6 +1326,7 @@ body {
     padding: 12px 20px;
     border-bottom: 1px solid var(--border-hairline);
     background-color: var(--bg-canvas);
+    border-radius: 0;
     position: sticky;
     top: 0;
     z-index: 2;
@@ -1192,7 +1372,7 @@ body {
 .detail-title-row {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     flex-wrap: wrap;
     margin-bottom: 4px;
 }
@@ -1222,7 +1402,7 @@ body {
 
 .detail-score-strip {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1px;
     background-color: var(--border-hairline);
     border: 1px solid var(--border-hairline);
@@ -1249,13 +1429,17 @@ body {
 
 .score-summary-value {
     font-family: var(--font-mono);
-    font-size: 18px;
+    font-size: 17px;
     font-weight: 700;
     color: var(--text-primary);
 }
 
 .score-summary-value--accent {
     color: var(--accent-brand);
+}
+
+.score-summary-value--cyan {
+    color: var(--accent-cyan);
 }
 
 .app-detail-meta {
@@ -1293,7 +1477,7 @@ body {
     color: var(--text-primary);
 }
 
-/* Score Breakdown Bars */
+/* 5-Bar Score Breakdown */
 .detail-section {
     margin-top: 16px;
     padding-top: 16px;
@@ -1314,13 +1498,17 @@ body {
 .breakdown-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px 16px;
+    gap: 10px 14px;
 }
 
 .breakdown-item {
     background-color: var(--bg-canvas);
     border: 1px solid var(--border-hairline);
     padding: 10px 12px;
+}
+
+.breakdown-item--wide {
+    grid-column: 1 / -1;
 }
 
 .breakdown-row {
@@ -1372,6 +1560,82 @@ body {
 
 .breakdown-fill--green {
     background-color: var(--accent-green);
+}
+
+.breakdown-fill--purple {
+    background-color: var(--accent-purple);
+}
+
+/* Security Audit Checklist */
+.audit-checklist-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 8px;
+}
+
+.audit-check-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--border-hairline);
+    font-family: var(--font-mono);
+    font-size: 10px;
+}
+
+.audit-check-item--pass {
+    border-color: rgba(34, 197, 94, 0.3);
+    color: var(--text-primary);
+}
+
+.audit-check-item--pass .audit-icon {
+    color: var(--accent-green);
+    font-weight: 700;
+}
+
+.audit-check-item--warn {
+    border-color: rgba(245, 158, 11, 0.3);
+    color: var(--text-secondary);
+}
+
+.audit-check-item--warn .audit-icon {
+    color: var(--accent-amber);
+    font-weight: 700;
+}
+
+/* Desktop Local Security Scan Report */
+.desktop-scan-box {
+    background-color: var(--bg-canvas);
+    border: 1px solid var(--accent-brand-border);
+    padding: 12px 14px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    margin-top: 10px;
+}
+
+.desktop-scan-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+}
+
+.scan-hash {
+    color: var(--text-tertiary);
+    font-size: 10px;
+    word-break: break-all;
+}
+
+.scan-findings-list {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    color: var(--accent-amber);
+    font-size: 10px;
 }
 
 /* Install Commands Box */
@@ -1513,7 +1777,7 @@ body {
 
 .methodology-weights-grid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
     gap: 8px;
     margin-bottom: 18px;
 }
@@ -1521,12 +1785,12 @@ body {
 .weight-card {
     background-color: var(--bg-canvas);
     border: 1px solid var(--border-hairline);
-    padding: 12px;
+    padding: 11px;
 }
 
 .weight-pct {
     font-family: var(--font-mono);
-    font-size: 20px;
+    font-size: 18px;
     font-weight: 800;
     color: var(--accent-brand);
     margin-bottom: 4px;
@@ -1534,7 +1798,7 @@ body {
 
 .weight-title {
     font-family: var(--font-mono);
-    font-size: 11px;
+    font-size: 10px;
     font-weight: 700;
     color: var(--text-primary);
     text-transform: uppercase;
@@ -1747,7 +2011,7 @@ body {
 }
 
 /* ===== RESPONSIVE ===== */
-@media (max-width: 900px) {
+@media (max-width: 1000px) {
     .methodology-weights-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }

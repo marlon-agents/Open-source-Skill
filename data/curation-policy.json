@@ -1,16 +1,20 @@
 {
-  "version": 1,
-  "description": "Official 5-Gate Curation, Security & Ranking Policy for OpenSkill (Top 50 Open-Source AI Agent Skill Repositories).",
+  "version": 2,
+  "schema_version": "2.0.0",
+  "description": "Official 6-Gate Curation, Security & Ranking Policy for OpenSkill (Top 150 Open-Source AI Agent Skill Repositories).",
   "thresholds": {
     "curated": {
-      "target_count": 50,
-      "min_stars": 200,
+      "target_count": 150,
+      "min_stars": 100,
       "min_forks": 10,
       "min_repo_age_days": 30,
       "min_owner_age_days": 90,
-      "min_contributors": 1,
-      "max_inactive_push_days": 240,
-      "max_per_category": 14,
+      "min_contributors": 2,
+      "max_inactive_push_days": 365,
+      "active_maintenance_days": 180,
+      "min_security_score": 55,
+      "max_per_category": 32,
+      "min_per_category": 8,
       "recent_commits_window_days": 90
     },
     "live_search": {
@@ -20,24 +24,40 @@
     }
   },
   "scoring_weights": {
-    "stars": 0.30,
-    "forks": 0.20,
-    "contributions": 0.30,
-    "trust": 0.20
+    "stars": 0.25,
+    "forks": 0.15,
+    "contributions": 0.25,
+    "trust": 0.15,
+    "security": 0.20
   },
+  "security_tiers": {
+    "VERIFIED": 85,
+    "AUDITED": 70,
+    "STANDARD": 55
+  },
+  "gates": [
+    "Gate 1 — Popularity & Adoption: >= 100 stars and >= 10 forks on GitHub.",
+    "Gate 2 — Open-Source License & Integrity: non-fork, non-archived, non-disabled, verified open-source license (or canonical official skill org).",
+    "Gate 3 — Active Maintenance & Contribution Health: pushed within 365 days and >= 2 contributors.",
+    "Gate 4 — Skill Ecosystem Relevance: verified AI agent skills, SKILL.md packs, plugin manifests, MCP/agent rules, or curated skill registries.",
+    "Gate 5 — Trust & Provenance: repository age >= 30 days, owner account >= 90 days, documented metadata, zero malware/spam indicators.",
+    "Gate 6 — Security & Supply-Chain Hygiene: security_score >= 55 across 7 checks (OSI license, SECURITY.md, no root binaries, inspectable source, active maintenance, tagged releases, established owner)."
+  ],
   "criteria": {
     "gates": [
-      "Gate 1 — Real Popularity & Maturity: >= 200 stars, >= 10 forks, repository age >= 30 days, owner account age >= 90 days.",
-      "Gate 2 — Active Maintenance & Community: non-fork, non-archived, non-disabled, pushed within 240 days, >= 1 contributor.",
-      "Gate 3 — Security & License Hygiene: OSI/approved license (or verified canonical skill org), zero malware/bypass/spam indicators.",
-      "Gate 4 — Verified AI Agent Skill Structure: Git tree contains SKILL.md, skills/ directories, agent skill manifests (.claude-plugin, skills.json), or verified skill CLI/registry.",
-      "Gate 5 — Weighted Composite Ranking & Category Diversity: 0-100 score (Stars 30%, Forks 20%, Contributions & Activity 30%, Trust & Skill Quality 20%), max 14 per category."
+      "Gate 1 — Popularity & Adoption: >= 100 stars and >= 10 forks on GitHub.",
+      "Gate 2 — Open-Source License & Integrity: non-fork, non-archived, non-disabled, verified open-source license (or canonical official skill org).",
+      "Gate 3 — Active Maintenance & Contribution Health: pushed within 365 days and >= 2 contributors.",
+      "Gate 4 — Skill Ecosystem Relevance: verified AI agent skills, SKILL.md packs, plugin manifests, MCP/agent rules, or curated skill registries.",
+      "Gate 5 — Trust & Provenance: repository age >= 30 days, owner account >= 90 days, documented metadata, zero malware/spam indicators.",
+      "Gate 6 — Security & Supply-Chain Hygiene: security_score >= 55 across 7 checks (OSI license, SECURITY.md, no root binaries, inspectable source, active maintenance, tagged releases, established owner)."
     ],
     "subscores": {
-      "stars": "Log-scaled stargazers_count (0-100; 100 stars ~0, 1k ~29, 10k ~57, 50k ~77, 300k+ ~100).",
-      "forks": "Log-scaled forks_count (0-100; 10 forks ~0, 100 ~28, 1k ~56, 5k ~75, 40k+ ~100).",
-      "contributions": "Contributors count log-scaled (45 pts) + 90-day recent commit velocity (25 pts) + push recency (20 pts) + watchers & issues engagement (10 pts).",
-      "trust": "OSI/approved license (25 pts) + verified SKILL.md & manifest structure (30 pts) + repo age & non-fork maturity (20 pts) + SECURITY.md, org governance & docs (25 pts)."
+      "stars": "Log-scaled stargazers_count (0-100; 25% weight).",
+      "forks": "Log-scaled forks_count (0-100; 15% weight).",
+      "contributions": "Contributors count log-scaled (45 pts) + 90-day commit velocity (25 pts) + push recency (20 pts) + issue/community activity (10 pts); 25% weight.",
+      "trust": "Verified SKILL.md & manifest structure (35 pts) + repo maturity & non-fork (25 pts) + org governance & metadata quality (25 pts) + license clarity (15 pts); 15% weight.",
+      "security": "7-point supply-chain audit: OSI license (25) + SECURITY.md (20) + no root binaries (15) + inspectable source (10) + active maintenance <=180d (10) + tagged releases (10) + established owner (10); 20% weight."
     }
   },
   "osi_licenses": [
@@ -100,17 +120,22 @@
     "CC-BY-4.0",
     "CC-BY-SA-4.0"
   ],
-  "skill_manifest_files": [
-    "SKILL.md",
-    ".claude-plugin/marketplace.json",
-    ".claude-plugin/plugin.json",
-    "skills.json",
-    "skills-lock.json",
-    "skills.yaml",
-    "skill.json",
-    "AGENTS.md",
-    "CLAUDE.md",
-    "GEMINI.md"
+  "dangerous_root_extensions": [
+    ".exe",
+    ".dll",
+    ".msi",
+    ".so",
+    ".dylib",
+    ".bat",
+    ".cmd",
+    ".ps1",
+    ".scr",
+    ".vbs",
+    ".hta",
+    ".apk",
+    ".dmg",
+    ".pkg",
+    ".bin"
   ],
   "blocked_repos": [
     "Alishahryar1/free-claude-code",
@@ -211,75 +236,75 @@
   "manual_allowlist_overrides": [
     {
       "id": "anthropics/skills",
-      "category": "Agents & Orchestration",
+      "category": "agents-orchestration",
       "allow_missing_license": true,
       "is_canonical_skill_repo": true
     },
     {
       "id": "vercel-labs/agent-skills",
-      "category": "Design & Frontend",
+      "category": "design-frontend",
       "allow_missing_license": true,
       "is_canonical_skill_repo": true
     },
     {
       "id": "openai/skills",
-      "category": "Agents & Orchestration",
+      "category": "agents-orchestration",
       "allow_missing_license": true,
       "is_canonical_skill_repo": true
     },
     {
       "id": "remotion-dev/skills",
-      "category": "Design & Frontend",
+      "category": "design-frontend",
       "allow_missing_license": true,
       "is_canonical_skill_repo": true
     },
     {
       "id": "ComposioHQ/awesome-claude-skills",
-      "category": "Agents & Orchestration",
+      "category": "agents-orchestration",
       "allow_missing_license": true,
       "is_canonical_skill_repo": true
     },
     {
       "id": "hesreallyhim/awesome-claude-code",
-      "category": "Agents & Orchestration",
+      "category": "agents-orchestration",
       "allow_missing_license": true,
       "is_canonical_skill_repo": true
     },
     {
       "id": "vercel-labs/skills",
-      "category": "Agents & Orchestration",
+      "category": "agents-orchestration",
       "is_canonical_skill_repo": true
     },
     {
       "id": "VoltAgent/awesome-agent-skills",
-      "category": "Agents & Orchestration",
+      "category": "agents-orchestration",
       "is_canonical_skill_repo": true
     },
     {
       "id": "VoltAgent/awesome-openclaw-skills",
-      "category": "Agents & Orchestration",
+      "category": "agents-orchestration",
       "is_canonical_skill_repo": true
     },
     {
       "id": "github/awesome-copilot",
-      "category": "Coding & Dev",
+      "category": "coding-dev",
       "is_canonical_skill_repo": true
     },
     {
       "id": "travisvn/awesome-claude-skills",
-      "category": "Agents & Orchestration",
+      "category": "agents-orchestration",
       "allow_missing_license": true,
       "is_canonical_skill_repo": true
     },
     {
       "id": "BehiSecc/awesome-claude-skills",
-      "category": "Agents & Orchestration",
+      "category": "agents-orchestration",
       "allow_missing_license": true,
       "is_canonical_skill_repo": true
     },
     {
       "id": "composio-community/awesome-codex-skills",
-      "category": "Agents & Orchestration",
+      "category": "agents-orchestration",
       "allow_missing_license": true,
       "is_canonical_skill_repo": true
     }

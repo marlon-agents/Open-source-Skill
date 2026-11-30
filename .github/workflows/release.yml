@@ -1,0 +1,96 @@
+name: Release Desktop
+
+# Builds cross-platform Tauri 2.0 installers and attaches them to a GitHub Release.
+# Trigger: push a tag like v0.2.0 (`git tag v0.2.0 && git push origin v0.2.0`)
+# See docs/RELEASING.md for the full process.
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Tag to release (e.g., v0.2.0)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  WASM_BINDGEN_VERSION: "0.2.130"
+
+jobs:
+  release:
+    name: Build ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            target: x86_64-pc-windows-msvc
+            wb_target: x86_64-pc-windows-msvc
+          - os: ubuntu-24.04
+            target: x86_64-unknown-linux-gnu
+            wb_target: x86_64-unknown-linux-musl
+          - os: macos-latest
+            target: aarch64-apple-darwin
+            wb_target: aarch64-apple-darwin
+          - os: macos-latest
+            target: x86_64-apple-darwin
+            wb_target: x86_64-apple-darwin
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }},wasm32-unknown-unknown
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Install prebuilt wasm-bindgen-cli (Unix)
+        if: runner.os != 'Windows'
+        run: |
+          mkdir -p .tools/wasm-bindgen
+          curl -fsSL "https://github.com/rustwasm/wasm-bindgen/releases/download/${WASM_BINDGEN_VERSION}/wasm-bindgen-${WASM_BINDGEN_VERSION}-${{ matrix.wb_target }}.tar.gz" \
+            | tar -xz -C .tools/wasm-bindgen --strip-components=1
+
+      - name: Install prebuilt wasm-bindgen-cli (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path .tools/wasm-bindgen -Force | Out-Null
+          $url = "https://github.com/rustwasm/wasm-bindgen/releases/download/$env:WASM_BINDGEN_VERSION/wasm-bindgen-$env:WASM_BINDGEN_VERSION-${{ matrix.wb_target }}.tar.gz"
+          Invoke-WebRequest -Uri $url -OutFile .tools/wasm-bindgen/wb.tar.gz
+          tar -xzf .tools/wasm-bindgen/wb.tar.gz -C .tools/wasm-bindgen --strip-components=1
+          Remove-Item .tools/wasm-bindgen/wb.tar.gz -Force
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Install Tauri system dependencies (Linux)
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+
+      - name: Build and publish release
+        uses: tauri-apps/tauri-action@v0.5
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          tagName: ${{ github.ref_name || inputs.tag }}
+          releaseName: "OpenSkill Store ${{ github.ref_name || inputs.tag }}"
+          releaseBody: "Full changelog: [CHANGELOG.md](https://github.com/marlonferreira1800-hue/Open-source-Skill/blob/main/CHANGELOG.md)"
+          releaseDraft: false
+          prerelease: false

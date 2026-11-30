@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability (Private Advisory)
+    url: https://github.com/marlonferreira1800-hue/Open-source-Skill/security/advisories/new
+    about: Report a security issue or malicious skill repository privately.
+  - name: Live OpenSkill Web Store
+    url: https://marlonferreira1800-hue.github.io/Open-source-Skill/
+    about: Browse the Top 150 security-audited AI Agent Skills directly in your browser.

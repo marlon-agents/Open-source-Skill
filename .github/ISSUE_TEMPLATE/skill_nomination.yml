@@ -1,0 +1,38 @@
+name: Skill Nomination
+description: Nominate an open-source AI Agent Skill repository for the Top 150 OpenSkill catalog
+title: "[skill]: owner/repo"
+labels: ["catalog", "nomination"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Every nominated repository is evaluated against the **6 Hard Curation & Security Gates** in `data/curation-policy.json` (OSI/approved license, non-fork, non-archived, active maintenance, verified skill structure, and security hygiene score >= 55).
+  - type: input
+    id: repo
+    attributes:
+      label: GitHub Repository (`owner/repo`)
+      placeholder: "e.g., anthropics/skills"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Primary Category
+      options:
+        - Coding & Dev
+        - Agents & Orchestration
+        - Data & AI
+        - Security & Audit
+        - Design & Frontend
+        - Docs & Content
+        - DevOps & Cloud
+        - Productivity & Browser
+    validations:
+      required: true
+  - type: textarea
+    id: rationale
+    attributes:
+      label: Why should this skill repository be included?
+      description: Briefly describe what skills it provides (`SKILL.md`, manifests, supported agents) and how it benefits developers.
+    validations:
+      required: true

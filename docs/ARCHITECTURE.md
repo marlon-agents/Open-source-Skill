@@ -1,55 +1,66 @@
-# Architecture — Open-Source Skill Store (OpenSkill)
+# Architecture — OpenSkill Store (v2.0 · 100% Rust Web WASM + Tauri 2.0 Desktop)
 
-**OpenSkill** is a static-first web store for discovering, auditing, and installing the **Top 50 Open-Source AI Agent Skill Repositories** on GitHub. It pairs an offline-reproducible Node.js curation pipeline (`scripts/fetch-top50.mjs`) with a zero-framework Vite + modular vanilla JavaScript frontend (`web/`) deployed to GitHub Pages.
+**OpenSkill Store** is a 100% Rust monorepo that powers both a zero-JS **WebAssembly Landing Page & Top 150 Storefront** (deployed to GitHub Pages) and a native **Tauri 2.0 Desktop App** with an offline-first catalog, built-in Rust security scanner, and 1-click multi-agent skill installer.
 
 ## System Overview
 
 ```text
-┌─────────────────────────────────────┐         Static JSON Snapshots         ┌───────────────────────────────────────┐
-│   Curation Pipeline (scripts/)      │  ──────────────────────────────────▶  │         Data Layer (data/)            │
-│                                     │                                       │                                       │
-│  fetch-top50.mjs (GitHub REST API)  │                                       │  curation-policy.json (5 gates, v1)   │
-│  ├── Discovery queries + flagships  │                                       │  categories.json (8 categories)       │
-│  ├── 5-Gate security & skill checks │                                       │  curated.json (Top 50 summary)        │
-│  ├── Composite scoring (30/20/30/20)│                                       │  catalog-seed.json (Top 50 full)      │
-│  └── Generates CATALOG_AUDIT.md     │                                       └───────────────────┬───────────────────┘
-└─────────────────────────────────────┘                                                           │
-                                                                                                  │ dev middleware / copy-assets.mjs
-                                                                                                  ▼
-┌─────────────────────────────────────┐         Live Search / Refresh         ┌───────────────────────────────────────┐
-│       GitHub Public REST API        │  ◀──────────────────────────────────  │      Static Web App (web/ -> dist/)   │
-│  /search/repositories & /repos/*    │         (optional user token)         │                                       │
-│                                     │                                       │  main.js (event delegation & init)    │
-└─────────────────────────────────────┘                                       │  ├── api/client.js (local -> raw)     │
-                                                                              │  ├── state/store.js (filters, stack)  │
-                                                                              │  ├── ui/render.js (cards, modals)     │
-                                                                              │  ├── utils/format.js (esc, safeUrl)   │
-                                                                              │  └── styles/style.css (Organic Dark)  │
-                                                                              └───────────────────────────────────────┘
+┌────────────────────────────────────────┐      Schema v2.0.0 Snapshots       ┌────────────────────────────────────────┐
+│   Curation Pipeline (scripts/)         │  ───────────────────────────────▶  │           Data Layer (data/)           │
+│   fetch-top150.mjs (GraphQL + REST)    │                                    │  curation-policy.json (6 gates, v2)    │
+│   ├── 429 candidates evaluated         │                                    │  categories.json (8 categories)        │
+│   ├── 6 Hard Curation & Security Gates │                                    │  curated.json (Top 150 summary)        │
+│   ├── 5-Factor Score (25/15/25/15/20)  │                                    │  catalog-seed.json (Top 150 full)      │
+│   └── Writes docs/CATALOG_AUDIT.md     │                                    └──────────────┬──────────────┬──────────┘
+└────────────────────────────────────────┘                                                   │              │
+                                                                           include_str!      │              │ copy-assets.mjs / dev middleware
+                                                                                             ▼              ▼
+┌──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┐
+│                                        Rust Workspace (Cargo.toml)                                                   │
+│                                                                                                                      │
+│  ┌────────────────────────────────────┐   shared   ┌────────────────────────────────────┐                            │
+│  │     crates/openskill-core          │ ◀───────── │     crates/openskill-web (WASM)    │                            │
+│  │  • models.rs (Catalog + IPC types) │            │  • lib.rs (boot_landing/boot_store)│                            │
+│  │  • scoring.rs (5-factor + filter)  │            │  • api.rs (HTTP + Tauri IPC bridge)│                            │
+│  │  • stack.rs (.sh / .ps1 exporter)  │            │  • dom.rs (esc, safe_url, format)  │                            │
+│  └─────────────────▲──────────────────┘            │  • landing/mod.rs (web/index.html) │                            │
+│                    │ shared                        │  • store/* (web/store.html)        │                            │
+│  ┌─────────────────┴──────────────────┐            └──────────────────┬─────────────────┘                            │
+│  │       src-tauri (Desktop App)      │ ◀───── Tauri 2.0 IPC ─────────┘                                              │
+│  │  • catalog.rs (embedded + search)  │        window.__TAURI_INTERNALS__                                            │
+│  │  • security.rs (Zip-Slip, SHA-256) │        + "install-progress" events                                           │
+│  │  • installer.rs (4 agent targets)  │                                                                              │
+│  │  • commands.rs (12 IPC commands)   │                                                                              │
+│  └────────────────────────────────────┘                                                                              │
+└──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────┘
 ```
 
-## Layers
+## Workspace Crates & Layers
 
-### 1. Data & Curation Pipeline (`data/` & `scripts/`)
-- **`data/curation-policy.json`**: Versioned (v1) source of truth for the 5 curation gates, thresholds (`min_stars: 200`, `min_forks: 10`, `min_repo_age_days: 30`, `min_owner_age_days: 90`, `max_inactive_push_days: 240`, `max_per_category: 14`), OSI/approved license allowlists, skill manifest patterns (`SKILL.md`, `.claude-plugin/marketplace.json`, `skills.json`, etc.), blocklists, and composite weights (`stars: 0.30`, `forks: 0.20`, `contributions: 0.30`, `trust: 0.20`).
-- **`scripts/fetch-top50.mjs`**: Node.js ESM script authenticated via `GITHUB_TOKEN` or `gh auth token`. Discovers skill repositories across GitHub search queries and known flagship ecosystems, inspects live repo metrics (stars, forks, watchers, open issues, contributors, 90-day commit velocity, push recency) and Git trees for verified skill structure, enforces the 5 gates, ranks the Top 50, and writes `data/curated.json`, `data/catalog-seed.json`, and `docs/CATALOG_AUDIT.md`.
-- **`data/categories.json`**: Canonical taxonomy of 8 skill categories (`Coding & Dev`, `Agents & Orchestration`, `Design & Frontend`, `Data & AI`, `Docs & Content`, `Productivity & Browser`, `Security & Audit`, `DevOps & Cloud`).
-- **`data/catalog-seed.json`**: Self-contained snapshot of all 50 ranked repositories (`repo`, `metrics`, `skill`, `rank`, `category`, `skill_score`, `trust_score`, `score_breakdown`, `security_flags`, `warnings`) enabling instant, zero-rate-limit page loads.
+### 1. Shared Rust Core (`crates/openskill-core`)
+- **`models.rs`**: Canonical `serde` models shared across WASM and Desktop:
+  - Catalog schema v2.0.0: `CatalogSeed`, `SkillEntry`, `Category`, `CurationPolicy`, `ScoringWeights`, `ScoreBreakdown`, `SecurityChecks`, `SecuritySummary`.
+  - Desktop IPC contracts: `AppInfo`, `InstallTarget`, `InstalledSkill`, `SecurityScanReport`, `SecurityFinding`, `InstallProgressEvent`.
+- **`scoring.rs`**: Pure Rust 5-factor composite scoring (`compute_composite_score`), tier classification (`VERIFIED >= 85`, `AUDITED >= 70`, `STANDARD`), category counting, and 8-way sorting + 3-tier security filtering (`filter_and_sort_skills`).
+- **`stack.rs`**: Strict GitHub `owner/repo` slug validator (`is_valid_repo_slug`) preventing shell injection, plus `.sh` (`export_stack_sh`) and `.ps1` (`export_stack_ps1`) script generators.
 
-### 2. Build & Asset Pipeline (`vite.config.ts` & `scripts/copy-assets.mjs`)
-- **`vite.config.ts`**: Configures Vite with `root: web/`, `base: './'` (relative asset paths for GitHub Pages subpaths), `outDir: dist/`, dev server on port `1421`, preview server on port `4173`, and a lightweight `openskill-local-data` dev middleware that serves `data/*.json` safely at `/data/<name>.json` during `npm run dev`.
-- **`scripts/copy-assets.mjs`**: Post-build step (`npm run build`) that copies `web/assets/` into `dist/assets/` (SVG brand marks + default skill icons) and `data/*.json` into `dist/data/` so static previews and GitHub Pages resolve `./data/catalog-seed.json` and `./data/categories.json` locally.
+### 2. 100% Rust WebAssembly Frontend (`crates/openskill-web` + `web/`)
+- Compiled to `wasm32-unknown-unknown` and bound with pinned **`wasm-bindgen =0.2.130`** via [`scripts/build-wasm.mjs`](../scripts/build-wasm.mjs) into `web/pkg/`.
+- **Multi-Page Architecture (`vite.config.ts`):**
+  - `web/index.html` + `web/styles/landing.css` → calls `boot_landing()` (`crates/openskill-web/src/landing/mod.rs`) for the Product Landing Page with live Top 150 telemetry, Top 6 showcase, 5-Factor & 6-Gate Security overview, Desktop App showcase, and deep-linked categories.
+  - `web/store.html` + `web/styles/store.css` → calls `boot_store()` (`crates/openskill-web/src/store/`) for the full Top 150 Storefront (`TOP 150 SKILLS`, `MY STACK (N)`, desktop-only `INSTALLED (N)`, deep links `?category=<slug>` & `?skill=<owner/repo>`, Security Tier filter, 8 sort modes, 5-bar Score Breakdown + 7-item Security Audit Checklist modal, and 6-Gate Methodology modal).
+- **WASM Loader Resolution:** Both HTML shells resolve `./pkg/openskill_web.js` via `new URL('./pkg/openskill_web.js', document.baseURI).href` so root domains, GitHub Pages subpaths, and Tauri WebViews all load WASM cleanly.
+- **Security & Dual-Mode Bridge (`api.rs`, `dom.rs`):** Escapes all untrusted GitHub strings (`esc()`), restricts external URLs (`safe_url()`), loads `./data/*.json` locally first with `raw.githubusercontent` fallback, and detects Tauri 2.0 (`window.__TAURI_INTERNALS__`) automatically to unlock Desktop IPC features.
 
-### 3. Modular Web Frontend (`web/`)
-- **`web/index.html`**: Semantic two-row header (`OPENSKILL | TOP 50 AGENT SKILLS STORE`), controls toolbar (`TOP 50 SKILLS` / `MY STACK (N)`, Refresh, `EXPORT STACK`, 7-option Sort dropdown, Search input, Grid/List toggle), category pills, sidebar drawer, Skill Detail modal, and Methodology modal.
-- **`web/src/api/client.js`**: Fetches `./data/catalog-seed.json` and `./data/categories.json` locally first, falling back to `raw.githubusercontent.com` if unavailable. Supports on-demand live GitHub Search and optional authenticated requests using a user-supplied token stored in `localStorage`.
-- **`web/src/state/store.js`**: Holds in-memory catalog items, active tab (`skills` vs `stack`), category filter, search query, sort order (`rank`, `stars`, `forks`, `contributions`, `trust`, `recent`, `name_asc`), view mode (`grid`/`list`), and persistent `MY STACK` selections in `localStorage`.
-- **`web/src/ui/render.js`**: Renders ranked skill cards (`#01..#50`), 4-cell metric strips (`Stars`, `Forks`, `Contributors`, `Score /100`), category counts, Skill Detail modal with Score Breakdown progress bars and copyable CLI/git/manual install snippets, Methodology modal, and `.sh`/`.ps1` multi-repo stack export.
-- **`web/src/utils/format.js`**: Centralizes XSS defense (`esc()` for all untrusted GitHub strings, `safeUrl()` allowing only `http:`/`https:` URLs) and number/date formatting.
-- **`web/src/styles/style.css`**: Implements the Organic Dark + Lime aesthetic (`#0a0d0b` canvas, `#121612` surface, `#1a201a` hover, `#252b25` hairline borders, `#a3e635` lime accent, `#ffffff` contrast CTA, Space Grotesk + Inter + JetBrains Mono) with responsive mobile layout down to `390px`.
+### 3. Native Tauri 2.0 Desktop Backend (`src-tauri/`)
+- **`catalog.rs`**: Embeds `data/catalog-seed.json`, `data/categories.json`, and `data/curation-policy.json` at compile time via `include_str!` for 100% offline startup, plus live GitHub search via `reqwest` (`rustls-tls`).
+- **`security.rs`**: Local Rust Security Scanner run on every extracted skill staging directory — enforces Zip-Slip path traversal & symlink blocking, flags compiled binaries (`.exe`, `.dll`, `.msi`, `.so`, `.dylib`, `.bat`), scans scripts for dangerous remote-execution patterns (`curl/wget | sh/bash`, `Invoke-Expression`/`iex (`, `eval(atob`, `base64 -d | sh/bash`), and computes a deterministic SHA-256 manifest digest (`SecurityScanReport`).
+- **`installer.rs`**: Pure-Rust zipball downloader (`codeload.github.com` + GitHub API fallback), safe staging extraction, security audit, `.openskill-meta.json` persistence, and atomic install into 4 selectable targets (`openskill`: `~/.openskill/skills`, `antigravity`: `~/.gemini/config/skills`, `claude`: `~/.claude/skills`, `agents`: `~/.agents/skills`), emitting `"install-progress"` events.
+- **`commands.rs`**: Exposes 12 IPC commands (`get_app_info`, `get_catalog`, `get_categories`, `get_curation_policy`, `get_install_targets`, `list_installed_skills`, `install_skill`, `uninstall_skill`, `audit_installed_skill`, `open_skill_folder`, `open_external_url`, `search_github_skills`) under minimal Tauri 2 capability (`core:default`).
 
-### 4. CI/CD Automation (`.github/workflows/`)
-- **`ci.yml`**: Runs on pushes and pull requests to `main`:
-  1. `frontend`: `npm ci`, `npm run build`, and verifies `dist/index.html`, `dist/data/catalog-seed.json`, `dist/data/categories.json`, and `dist/assets/icons/openskill-mark.svg`.
-  2. `catalog-check`: validates syntax of `scripts/copy-assets.mjs` and `scripts/fetch-top50.mjs`, and asserts 50 unique, non-fork, non-archived repositories ranked `1..50` across `data/curated.json` and `data/catalog-seed.json`.
-- **`pages.yml`**: Builds `dist/` on pushes to `main` (or manual dispatch) and publishes to GitHub Pages via `actions/upload-pages-artifact@v3` and `actions/deploy-pages@v4`.
+### 4. Data, Media & CI/CD Tooling (`scripts/` & `.github/workflows/`)
+- `scripts/fetch-top150.mjs`: Live GitHub GraphQL/REST discovery, 6-gate evaluation, 5-factor ranking, and audit report generation.
+- `scripts/build-wasm.mjs` & `scripts/copy-assets.mjs`: Compiles `openskill-web` to WASM and packages `dist/` (`assets/`, `data/`, `pkg/`, `index.html`, `store.html`, `social-preview.png`).
+- `scripts/gen-icons.py`: Generates multi-size desktop icons (`icon.ico`, `icon.png`, `32x32.png`, `128x128.png`, `128x128@2x.png`) from `web/assets/icons/openskill-mark.svg`.
+- `scripts/capture-media.py`: Automated Playwright + FFmpeg pipeline generating screenshots, `social-preview.png`, showcase MP4, and `demo.gif`.
+- `.github/workflows/{ci.yml,pages.yml,release.yml}`: Automated Rust workspace tests, WASM/Vite build checks, Top 150 catalog schema validation, GitHub Pages deployment, and cross-platform Tauri 2.0 releases (Windows, Linux, macOS).

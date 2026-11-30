@@ -3,187 +3,46 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OpenSkill — Top 50 Open-Source AI Agent Skills Store</title>
-    <meta name="description" content="Curated Top 50 Open-Source AI Agent Skill repositories on GitHub — ranked by real Stars, Forks, Contributors, and Trust & SKILL.md quality with one-click CLI install.">
-    <meta name="keywords" content="openskill, agent skills, SKILL.md, claude skills, codex skills, gemini skills, cursor skills, mcp, open source">
+    <title>OpenSkill Store — The Open-Source AI Skills Store</title>
+    <meta name="description" content="Discover, audit, and install the Top 150 open-source AI Agent Skill repositories on GitHub. 100% Rust Web WASM storefront and native Tauri desktop app ranked transparently by stars, forks, contributions, trust, and 6-gate security audits.">
+    <meta name="keywords" content="openskill, ai agent skills, SKILL.md, claude code skills, codex skills, gemini cli skills, cursor skills, antigravity skills, rust wasm, tauri desktop, open source">
+    <meta name="theme-color" content="#0a0d0b">
+
+    <!-- OpenGraph -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="OpenSkill — Top 50 Open-Source AI Agent Skills Store">
-    <meta property="og:description" content="Discover, audit, stack, and install the Top 50 open-source AI agent skill repositories on GitHub.">
+    <meta property="og:site_name" content="OpenSkill Store">
+    <meta property="og:title" content="OpenSkill Store — The Open-Source AI Skills Store">
+    <meta property="og:description" content="Top 150 open-source AI agent skill repositories ranked transparently by stars, forks, contributions, trust & 6-gate security audit. 100% Rust Web WASM + Tauri Desktop.">
     <meta property="og:url" content="https://marlonferreira1800-hue.github.io/Open-source-Skill/">
+    <meta property="og:image" content="./assets/social-preview.png">
+
+    <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="OpenSkill — Top 50 Open-Source AI Agent Skills Store">
-    <meta name="twitter:description" content="Ranked Top 50 AI agent skills catalog with live GitHub search, weighted score breakdowns, and stack CLI exporter.">
+    <meta name="twitter:title" content="OpenSkill Store — The Open-Source AI Skills Store">
+    <meta name="twitter:description" content="Top 150 vetted AI agent skills ranked by stars, forks, contributions, trust & security audit. Built 100% in Rust (WASM + Tauri).">
+    <meta name="twitter:image" content="./assets/social-preview.png">
+
     <link rel="canonical" href="https://marlonferreira1800-hue.github.io/Open-source-Skill/">
-    <link rel="icon" type="image/svg+xml" href="assets/icons/openskill-mark.svg">
-    <link rel="stylesheet" href="src/styles/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="./assets/icons/openskill-mark.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styles/landing.css">
 </head>
 <body>
-    <div id="app">
-
-        <!-- Row 1: Brand & System Header -->
-        <header class="top-brand-bar">
-            <div class="brand-left">
-                <img src="assets/icons/openskill-mark.svg" alt="OpenSkill" class="brand-mark">
-                <h1 class="brand-logo">OPENSKILL</h1>
-                <span class="brand-divider" aria-hidden="true"></span>
-                <span class="brand-sub">TOP 50 AGENT SKILLS STORE</span>
+    <div id="landing-root">
+        <noscript>
+            <div class="lp-noscript">
+                <h1>OpenSkill Store</h1>
+                <p>Enable WebAssembly &amp; JavaScript to explore the Top 150 Open-Source AI Skills Store, or visit the <a href="./store.html">Storefront</a> directly.</p>
             </div>
-            <div class="brand-right">
-                <button class="header-pill-btn" id="methodology-btn" data-action="open-methodology" title="Top 50 Ranking Methodology & Selection Gates" aria-label="Methodology and criteria">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 20V10"/><path d="M18 20V4"/><path d="M6 20v-4"/></svg>
-                    <span class="header-pill-label">CRITERIA</span>
-                </button>
-                <button class="icon-header-btn" id="settings-btn" data-action="open-settings" title="Settings & Categories" aria-label="Settings & Categories">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-                </button>
-                <button class="icon-header-btn" id="menu-btn" data-action="toggle-menu" title="Menu" aria-label="Menu">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
-                </button>
-            </div>
-        </header>
-
-        <!-- Row 2: Controls Toolbar -->
-        <div class="top-controls-bar">
-            <div class="controls-left">
-                <div class="segmented-tabs" role="tablist">
-                    <button class="tab-btn active" id="tab-catalog" data-action="tab-catalog" role="tab" aria-selected="true">TOP 50 SKILLS</button>
-                    <button class="tab-btn" id="tab-stack" data-action="tab-stack" role="tab" aria-selected="false">MY STACK (<span id="stack-tab-count">0</span>)</button>
-                </div>
-                <button class="square-tool-btn" id="refresh-btn" data-action="refresh-catalog" title="Refresh live metrics / search from GitHub" aria-label="Refresh from GitHub">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"><path d="M21.5 2v6h-6"/><path d="M2.5 22v-6h6"/><path d="M2 11.5a10 10 0 0 1 18.8-4.3L21.5 8"/><path d="M22 12.5a10 10 0 0 1-18.8 4.2L2.5 16"/></svg>
-                </button>
-            </div>
-
-            <div class="controls-right">
-                <button class="btn-contrast" id="export-stack-btn" data-action="export-stack">
-                    <span>EXPORT STACK (<span id="export-stack-count">0</span>)</span>
-                </button>
-
-                <div class="sort-group">
-                    <label for="sort-select" class="sort-label">SORT</label>
-                    <select id="sort-select" class="sort-select">
-                        <option value="rank">Top 50 Rank (Composite)</option>
-                        <option value="stars">Most Stars</option>
-                        <option value="forks">Most Forks</option>
-                        <option value="contributions">Most Contributions</option>
-                        <option value="trust">Highest Trust</option>
-                        <option value="recent">Most Recent</option>
-                        <option value="name_asc">Name (A-Z)</option>
-                    </select>
-                </div>
-
-                <div class="search-box">
-                    <input type="text" id="search-input" placeholder="Search skills, repos, agents..." aria-label="Search skills">
-                    <button class="search-clear-btn hidden" id="search-clear-btn" data-action="clear-search" title="Clear search" aria-label="Clear search">&#10005;</button>
-                </div>
-
-                <div class="view-toggle" role="group" aria-label="View mode">
-                    <button class="view-btn active" id="view-grid-btn" data-action="set-view" data-view="grid" title="Grid" aria-label="Grid view">
-                        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="1" width="6" height="6"/><rect x="9" y="1" width="6" height="6"/><rect x="1" y="9" width="6" height="6"/><rect x="9" y="9" width="6" height="6"/></svg>
-                    </button>
-                    <button class="view-btn" id="view-list-btn" data-action="set-view" data-view="list" title="List" aria-label="List view">
-                        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><rect x="1" y="2" width="14" height="2"/><rect x="1" y="7" width="14" height="2"/><rect x="1" y="12" width="14" height="2"/></svg>
-                    </button>
-                </div>
-            </div>
-        </div>
-
-        <!-- Status bar -->
-        <div id="status-bar" class="status-bar hidden" role="status" aria-live="polite"></div>
-
-        <!-- Main Content -->
-        <main class="main-content">
-            <!-- Category Filter Pills -->
-            <div class="category-bar" id="category-bar" role="navigation" aria-label="Skill categories">
-                <div class="category-pills" id="category-pills"></div>
-            </div>
-
-            <!-- Skills Grid / List -->
-            <section id="section-store" class="app-section">
-                <div class="section-header-row">
-                    <h2 class="section-title" id="store-title">TOP 50 AGENT SKILL REPOSITORIES</h2>
-                    <div class="section-summary" id="section-summary"></div>
-                </div>
-                <div class="apps-grid" id="skills-grid">
-                    <div class="loading">
-                        <div class="spinner"></div>
-                        <p>Loading Top 50 Open-Source Skill repositories...</p>
-                    </div>
-                </div>
-            </section>
-        </main>
-
-        <!-- Skill Detail Modal -->
-        <div id="skill-detail-modal" class="modal modal-large hidden" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <span class="modal-header-label" id="detail-modal-title">SKILL REPOSITORY DETAILS</span>
-                    <button class="btn-close" data-action="close-detail-modal" aria-label="Close">&#10005;</button>
-                </div>
-                <div class="modal-body" id="skill-detail-content"></div>
-            </div>
-        </div>
-
-        <!-- Methodology / Criteria Modal -->
-        <div id="methodology-modal" class="modal modal-large hidden" role="dialog" aria-modal="true" aria-labelledby="methodology-modal-title">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <span class="modal-header-label" id="methodology-modal-title">TOP 50 METHODOLOGY &amp; RANKING CRITERIA</span>
-                    <button class="btn-close" data-action="close-methodology-modal" aria-label="Close">&#10005;</button>
-                </div>
-                <div class="modal-body" id="methodology-content"></div>
-            </div>
-        </div>
-
-        <!-- Export Stack / CLI Modal -->
-        <div id="export-modal" class="modal modal-medium hidden" role="dialog" aria-modal="true" aria-labelledby="export-modal-title">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <span class="modal-header-label" id="export-modal-title">INSTALL &amp; EXPORT SKILL STACK</span>
-                    <button class="btn-close" data-action="close-export-modal" aria-label="Close">&#10005;</button>
-                </div>
-                <div class="modal-body" id="export-content"></div>
-            </div>
-        </div>
-
-        <!-- Menu Sidebar -->
-        <aside id="menu-sidebar" class="sidebar hidden" aria-label="Store navigation and settings">
-            <div class="sidebar-header">
-                <img src="assets/icons/openskill-mark.svg" alt="" class="brand-mark-lg">
-                <h2>OPENSKILL</h2>
-                <button class="btn-close" data-action="toggle-menu" aria-label="Close menu">&#10005;</button>
-            </div>
-            <nav class="sidebar-nav">
-                <a href="#" class="sidebar-link active" id="sidebar-all-link" data-action="show-all-skills"><span>Top 50 Skills</span></a>
-                <a href="#" class="sidebar-link" id="sidebar-stack-link" data-action="show-stack"><span>My Stack (<span id="sidebar-stack-count">0</span>)</span></a>
-                <a href="#" class="sidebar-link" data-action="open-methodology"><span>Methodology &amp; Weights</span></a>
-                <div class="sidebar-divider"></div>
-                <h3 class="sidebar-title">Categories</h3>
-                <div id="sidebar-categories"></div>
-                <div class="sidebar-divider"></div>
-                <h3 class="sidebar-title">GitHub API Settings</h3>
-                <div class="sidebar-settings">
-                    <label for="github-token-input" class="settings-label">GitHub token (optional, saved in browser localStorage for live search &amp; refresh)</label>
-                    <div class="settings-row">
-                        <input type="password" id="github-token-input" placeholder="ghp_... or github_pat_..." class="settings-input" autocomplete="off">
-                        <button class="btn-outline btn-small" data-action="save-token">SAVE</button>
-                    </div>
-                    <div class="settings-actions-row">
-                        <button class="btn-text btn-small" id="clear-token-btn" data-action="clear-token">CLEAR TOKEN</button>
-                    </div>
-                    <p class="settings-hint" id="token-status-hint">Using anonymous rate limit (60 req/hr).</p>
-                </div>
-            </nav>
-            <div class="sidebar-footer">
-                <p>OPENSKILL &bull; TOP 50 AGENT SKILLS</p>
-            </div>
-        </aside>
-
-        <!-- Overlay -->
-        <div id="modal-overlay" class="modal-overlay hidden" data-action="close-all-modals"></div>
+        </noscript>
     </div>
 
-    <script type="module" src="src/main.js"></script>
+    <script type="module">
+        const m = await import(/* @vite-ignore */ new URL('./pkg/openskill_web.js', document.baseURI).href);
+        await m.default();
+        m.boot_landing();
+    </script>
 </body>
 </html>

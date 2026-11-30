@@ -1,0 +1,11 @@
+[package]
+name = "openskill-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Shared Rust domain models, 5-factor scoring, filtering, and CLI stack export for OpenSkill Store (Web WASM + Tauri Desktop)"
+
+[dependencies]
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }

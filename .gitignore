@@ -1,9 +1,25 @@
 # Dependencies
 node_modules/
 
-# Frontend build output
+# Frontend & WASM build outputs
 dist/
 dist-ssr/
+web/pkg/
+
+# Rust / Tauri build & generated files
+target/
+src-tauri/target/
+src-tauri/gen/
+*.exe
+*.msi
+*.dmg
+*.AppImage
+*.deb
+*.rpm
+*.pdb
+
+# Local downloaded CLI tooling (wasm-bindgen)
+.tools/
 
 # Python
 __pycache__/
