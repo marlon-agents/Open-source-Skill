@@ -1,4 +1,4 @@
-/* ===== OPENSKILL STORE — LANDING PAGE (ORGANIC DARK THEME) ===== */
+/* ===== OPENSKILL STORE — LANDING PAGE (VIOLET DARK THEME) ===== */
 
 *,
 *::before,
@@ -10,33 +10,33 @@
 
 :root {
     /* Surfaces */
-    --bg-canvas: #0a0d0b;
-    --bg-surface: #121612;
-    --bg-elevated: #1a201a;
-    --bg-glass: rgba(10, 13, 11, 0.84);
+    --bg-canvas: #0b0a13;
+    --bg-surface: #14121d;
+    --bg-elevated: #1c1929;
+    --bg-glass: rgba(11, 10, 19, 0.84);
 
     /* Borders */
-    --border-hairline: #252b25;
-    --border-strong: #343d34;
+    --border-hairline: #272338;
+    --border-strong: #3b3554;
 
     /* Accents & Contrast */
-    --accent-lime: #a3e635;
-    --accent-lime-dim: rgba(163, 230, 53, 0.11);
-    --accent-lime-border: rgba(163, 230, 53, 0.36);
-    --accent-cyan: #22d3ee;
-    --accent-cyan-dim: rgba(34, 211, 238, 0.11);
-    --accent-cyan-border: rgba(34, 211, 238, 0.34);
+    --accent-lime: #a78bfa;
+    --accent-lime-dim: rgba(167, 139, 250, 0.11);
+    --accent-lime-border: rgba(167, 139, 250, 0.36);
+    --accent-cyan: #f472b6;
+    --accent-cyan-dim: rgba(244, 114, 182, 0.11);
+    --accent-cyan-border: rgba(244, 114, 182, 0.34);
     --accent-amber: #f59e0b;
     --accent-purple: #a78bfa;
     --accent-blue: #60a5fa;
     --cta-white: #ffffff;
-    --cta-white-fg: #0a0d0b;
+    --cta-white-fg: #0b0a13;
 
     /* Typography */
-    --text-primary: #f3f7f3;
-    --text-secondary: #c2ccc2;
-    --text-muted: #8b968b;
-    --text-subtle: #647064;
+    --text-primary: #f5f4f9;
+    --text-secondary: #c9c7d4;
+    --text-muted: #918fa3;
+    --text-subtle: #6b6880;
 
     --font-display: 'Space Grotesk', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -94,7 +94,7 @@ img {
     position: relative;
     min-height: 100vh;
     background:
-        radial-gradient(900px 420px at 50% -80px, rgba(163, 230, 53, 0.08), transparent 70%),
+        radial-gradient(900px 420px at 50% -80px, rgba(167, 139, 250, 0.08), transparent 70%),
         var(--bg-canvas);
     overflow-x: hidden;
 }
@@ -257,13 +257,13 @@ img {
 }
 
 .lp-btn-white:hover {
-    background: #eaf5d8;
-    border-color: #eaf5d8;
+    background: #ece7fb;
+    border-color: #ece7fb;
     transform: translateY(-1px);
 }
 
 .lp-btn-lime-outline {
-    background: rgba(163, 230, 53, 0.06);
+    background: rgba(167, 139, 250, 0.06);
     color: var(--accent-lime);
     border-color: var(--accent-lime-border);
 }
@@ -314,7 +314,7 @@ img {
     height: 7px;
     border-radius: 50%;
     background: var(--accent-lime);
-    box-shadow: 0 0 10px rgba(163, 230, 53, 0.75);
+    box-shadow: 0 0 10px rgba(167, 139, 250, 0.75);
     flex-shrink: 0;
 }
 
@@ -783,7 +783,7 @@ img {
 .lp-window-bar {
     height: 40px;
     padding: 0 14px;
-    background: #0d110e;
+    background: #0e0c17;
     border-bottom: 1px solid var(--border-hairline);
     display: flex;
     align-items: center;
@@ -801,7 +801,7 @@ img {
     width: 10px;
     height: 10px;
     border-radius: 50%;
-    background: #2b332b;
+    background: #2e293f;
 }
 
 .lp-window-dot.is-active {
@@ -943,7 +943,7 @@ img {
 .lp-mock-footer {
     margin-top: auto;
     padding: 10px 12px;
-    background: rgba(163, 230, 53, 0.06);
+    background: rgba(167, 139, 250, 0.06);
     border: 1px solid var(--accent-lime-border);
     border-radius: var(--radius-sm);
     font-family: var(--font-mono);
@@ -1219,7 +1219,7 @@ img {
 .lp-footer {
     border-top: 1px solid var(--border-hairline);
     padding: 40px 0 48px;
-    background: #080a08;
+    background: #08070e;
 }
 
 .lp-footer-inner {
@@ -1343,3 +1343,4 @@ img {
         width: 100%;
     }
 }
+
