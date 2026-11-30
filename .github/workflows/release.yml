@@ -89,8 +89,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
-          tagName: ${{ github.ref_name || inputs.tag }}
-          releaseName: "OpenSkill Store ${{ github.ref_name || inputs.tag }}"
+          tagName: ${{ inputs.tag || github.ref_name }}
+          releaseName: "OpenSkill Store ${{ inputs.tag || github.ref_name }}"
           releaseBody: "Full changelog: [CHANGELOG.md](https://github.com/marlonferreira1800-hue/Open-source-Skill/blob/main/CHANGELOG.md)"
           releaseDraft: false
           prerelease: false
+          args: --target ${{ matrix.target }}
