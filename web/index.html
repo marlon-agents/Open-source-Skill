@@ -1,49 +1,260 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OpenSkill Store — The Open-Source AI Skills Store</title>
-    <meta name="description" content="Discover, audit, and install the Top 150 open-source AI Agent Skill repositories on GitHub. 100% Rust Web WASM storefront and native Tauri desktop app ranked transparently by stars, forks, contributions, trust, and 6-gate security audits.">
-    <meta name="keywords" content="openskill, ai agent skills, SKILL.md, claude code skills, codex skills, gemini cli skills, cursor skills, antigravity skills, rust wasm, tauri desktop, open source">
-    <meta name="theme-color" content="#0b0a13">
-
-    <!-- OpenGraph -->
-    <meta property="og:type" content="website">
-    <meta property="og:site_name" content="OpenSkill Store">
-    <meta property="og:title" content="OpenSkill Store — The Open-Source AI Skills Store">
-    <meta property="og:description" content="Top 150 open-source AI agent skill repositories ranked transparently by stars, forks, contributions, trust & 6-gate security audit. 100% Rust Web WASM + Tauri Desktop.">
-    <meta property="og:url" content="https://marlonferreira1800-hue.github.io/Open-source-Skill/">
-    <meta property="og:image" content="./assets/social-preview.png">
-
-    <!-- Twitter / X -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="OpenSkill Store — The Open-Source AI Skills Store">
-    <meta name="twitter:description" content="Top 150 vetted AI agent skills ranked by stars, forks, contributions, trust & security audit. Built 100% in Rust (WASM + Tauri).">
-    <meta name="twitter:image" content="./assets/social-preview.png">
-
-    <link rel="canonical" href="https://marlonferreira1800-hue.github.io/Open-source-Skill/">
-    <link rel="icon" type="image/svg+xml" href="./assets/icons/openskill-mark.svg">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="./styles/landing.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OpenSkill Store — The Open-Source AI Skills Store</title>
+<meta name="description" content="Discover, audit, and install the Top 150 open-source AI Agent Skill repositories on GitHub. Rust WASM storefront and native Tauri 2.0 desktop app, ranked by stars, forks, contributions, trust, and a 6-gate security audit.">
+<meta name="theme-color" content="#0f0e15">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="OpenSkill Store">
+<meta property="og:title" content="OpenSkill Store — The Open-Source AI Skills Store">
+<meta property="og:description" content="Top 150 open-source AI agent skill repositories ranked by stars, forks, contributions, trust and a 6-gate security audit.">
+<meta property="og:url" content="https://marlonferreira1800-hue.github.io/Open-source-Skill/">
+<meta property="og:image" content="https://raw.githubusercontent.com/marlonferreira1800-hue/Open-source-Skill/main/docs/media/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://marlonferreira1800-hue.github.io/Open-source-Skill/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a78bfa' stroke-width='2' stroke-linecap='square'><path d='M21 16V8l-9-5-9 5v8l9 5 9-5z'/><path d='M3.27 6.96L12 12l8.73-5.04'/><path d='M12 22V12'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..750&family=Geist+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0f0e15;--raised:#13111b;--sunken:#07060b;--ink:#f2f1ee;--muted:rgba(242,241,238,.60);--faint:rgba(242,241,238,.38);--line:rgba(242,241,238,.15);--line-strong:rgba(242,241,238,.40);--accent:#8b5cf6;--accent-ink:#b9a2fb;--invert-bg:#fff;--invert-fg:#0b0b0c;color-scheme:dark}
+*,*::before,*::after{box-sizing:border-box;border-radius:0}
+html{background:var(--bg);color:var(--ink);scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;line-height:1.55}
+::selection{background:var(--accent);color:#fff}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--accent-ink);outline-offset:2px}
+.display{font-family:'Archivo',system-ui,sans-serif;font-weight:620;font-stretch:118%;letter-spacing:-.03em;line-height:1.02;margin:0}
+.wordmark{font-family:'Archivo',system-ui,sans-serif;font-weight:750;font-stretch:125%;letter-spacing:-.04em}
+.hud{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;line-height:1.2;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+.mono{font-family:'Geist Mono',ui-monospace,monospace}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
+header.nav{position:sticky;top:0;z-index:50;border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(10px)}
+.nav .wrap{display:flex;align-items:stretch;justify-content:space-between;height:56px}
+.brand{display:flex;align-items:center;gap:10px;font-size:18px}
+.brand svg{width:20px;height:20px;color:var(--accent-ink)}
+.nav nav{display:flex;align-items:stretch}
+.nav nav a{display:flex;align-items:center;padding:0 16px;border-left:1px solid var(--line);color:var(--muted)}
+.nav nav a:hover{color:var(--ink);background:rgba(255,255,255,.04)}
+.nav nav a.cta{background:var(--invert-bg);color:var(--invert-fg)}
+.nav nav a.cta:hover{background:var(--accent-ink)}
+@media(max-width:820px){.nav nav a:not(.cta){display:none}}
+section{border-bottom:1px solid var(--line)}
+.sec{padding:96px 0}
+.eyebrow{display:flex;gap:12px;align-items:center;color:var(--accent-ink);margin-bottom:24px}
+.eyebrow i{display:block;width:32px;height:1px;background:var(--accent-ink)}
+h1.display{font-size:clamp(44px,8vw,108px)}
+h2.display{font-size:clamp(32px,5vw,64px)}
+.lead{font-size:18px;color:var(--muted);max-width:640px;margin:24px 0 0}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border:1px solid var(--line-strong);font-family:'Geist Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;transition:.15s}
+.btn:hover{border-color:var(--ink)}
+.btn.solid{background:var(--invert-bg);color:var(--invert-fg);border-color:var(--invert-bg)}
+.btn.solid:hover{background:var(--accent-ink);border-color:var(--accent-ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:64px}
+.stats div{background:var(--bg);padding:24px}
+.stats b{display:block;font-family:'Archivo',sans-serif;font-stretch:118%;font-weight:620;font-size:clamp(28px,4vw,48px);letter-spacing:-.03em}
+.stats span{color:var(--faint)}
+@media(max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+@media(max-width:900px){.grid2{grid-template-columns:1fr;gap:32px}}
+.p{color:var(--muted);margin:20px 0 0;max-width:560px}
+.shot{border:1px solid var(--line);background:var(--sunken)}
+.shot img{display:block;width:100%;height:auto}
+.shot figcaption{padding:12px 16px;border-top:1px solid var(--line);color:var(--faint)}
+figure{margin:0}
+table{width:100%;border-collapse:collapse;border:1px solid var(--line);margin-top:40px;font-size:14px}
+th,td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--faint);font-weight:500;background:var(--raised)}
+td.n{color:var(--accent-ink)}
+td.r{text-align:right}
+.tw{overflow-x:auto}
+.tier{display:inline-block;padding:3px 8px;border:1px solid var(--accent);color:var(--accent-ink)}
+.tier.a{border-color:var(--line-strong);color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
+.cards article{background:var(--bg);padding:28px}
+.cards article:hover{background:var(--raised)}
+.cards .num{color:var(--accent-ink)}
+.cards h3{font-family:'Archivo',sans-serif;font-stretch:112%;font-weight:620;font-size:22px;letter-spacing:-.02em;margin:14px 0 10px}
+.cards p{margin:0;color:var(--muted);font-size:14px}
+@media(max-width:900px){.cards{grid-template-columns:1fr}}
+.cards.two{grid-template-columns:repeat(2,1fr)}
+@media(max-width:900px){.cards.two{grid-template-columns:1fr}}
+.weights{margin-top:40px;border:1px solid var(--line)}
+.weights div{display:grid;grid-template-columns:200px 1fr 56px;gap:16px;align-items:center;padding:14px 20px;border-bottom:1px solid var(--line)}
+.weights div:last-child{border-bottom:0}
+.weights .bar{height:6px;background:var(--line)}
+.weights .bar i{display:block;height:100%;background:var(--accent)}
+@media(max-width:600px){.weights div{grid-template-columns:120px 1fr 44px}}
+.dl{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:48px}
+.dl a{background:var(--bg);padding:24px;display:block}
+.dl a:hover{background:var(--raised)}
+.dl b{display:block;font-family:'Archivo',sans-serif;font-stretch:112%;font-size:20px;margin:10px 0 6px;font-weight:620}
+.dl span.m{color:var(--muted);font-size:13px}
+@media(max-width:900px){.dl{grid-template-columns:1fr}}
+code{font-family:'Geist Mono',monospace;font-size:.9em;color:var(--accent-ink)}
+footer{padding:48px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
+footer a{color:var(--muted)}footer a:hover{color:var(--ink)}
+footer .links{display:flex;gap:24px;flex-wrap:wrap}
+.hero{position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.35;mask-image:linear-gradient(to bottom,#000,transparent 85%);-webkit-mask-image:linear-gradient(to bottom,#000,transparent 85%)}
+.hero .wrap{position:relative}
+</style>
 </head>
 <body>
-    <div id="landing-root">
-        <noscript>
-            <div class="lp-noscript">
-                <h1>OpenSkill Store</h1>
-                <p>Enable WebAssembly &amp; JavaScript to explore the Top 150 Open-Source AI Skills Store, or visit the <a href="./store.html">Storefront</a> directly.</p>
-            </div>
-        </noscript>
-    </div>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand wordmark" href="#top" aria-label="OpenSkill Store">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M21 16V8l-9-5-9 5v8l9 5 9-5z"/><path d="M3.27 6.96L12 12l8.73-5.04"/><path d="M12 22V12"/></svg>
+      OpenSkill
+    </a>
+    <nav aria-label="Primary" class="hud">
+      <a href="#preview">Demo</a>
+      <a href="#catalog">Top 10</a>
+      <a href="#scoring">Scoring</a>
+      <a href="#gates">Gates</a>
+      <a href="#download">Download</a>
+      <a class="cta" href="./store.html">Open Store</a>
+    </nav>
+  </div>
+</header>
+<main id="top">
 
-    <script type="module">
-        const m = await import(/* @vite-ignore */ new URL('./pkg/openskill_web.js', document.baseURI).href);
-        await m.default();
-        m.boot_landing();
-    </script>
+<section class="hero">
+  <div class="wrap sec" style="padding-top:112px;padding-bottom:96px">
+    <div class="eyebrow hud"><i></i>Top 150 · Security audited · 100% Rust</div>
+    <h1 class="display">Audited AI skills.<br><span class="serif" style="font-stretch:100%;font-weight:400;letter-spacing:-.02em">Zero guesswork.</span></h1>
+    <p class="lead">Discover, audit, compare and install <code>SKILL.md</code> packs and agent skill registries for Claude Code, Codex, Gemini, Cursor, Antigravity and MCP. Built with Rust to WebAssembly on the web and Tauri 2.0 on desktop.</p>
+    <div class="btns">
+      <a class="btn solid" href="./store.html">Open Top 150 Store &rarr;</a>
+      <a class="btn" href="https://github.com/marlonferreira1800-hue/Open-source-Skill/releases/tag/v0.2.0">Desktop v0.2.0</a>
+      <a class="btn" href="https://github.com/marlonferreira1800-hue/Open-source-Skill">GitHub</a>
+    </div>
+    <div class="stats">
+      <div><b>150</b><span class="hud">Ranked skills</span></div>
+      <div><b>429</b><span class="hud">Candidates evaluated</span></div>
+      <div><b>6</b><span class="hud">Hard gates</span></div>
+      <div><b>86.8</b><span class="hud">Avg security score</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="preview">
+  <div class="wrap sec">
+    <div class="grid2">
+      <div>
+        <div class="eyebrow hud"><i></i>01 / The Problem &amp; Demo</div>
+        <h2 class="display">One store. Zero skill hunting.</h2>
+        <p class="p">Agent skills are scattered across thousands of GitHub repos with no common way to judge them. OpenSkill queries GitHub directly, ranks each repository on five weighted factors, and runs a six-gate security audit before a skill reaches the list.</p>
+        <p class="p">The catalog loads offline-first from a bundled snapshot, so there is no rate-limit wait on startup. Build a personal <code>MY STACK</code> and export it as a 1-click <code>.sh</code> or <code>.ps1</code> install script.</p>
+      </div>
+      <figure class="shot">
+        <img src="https://raw.githubusercontent.com/marlonferreira1800-hue/Open-source-Skill/main/docs/screenshots/03-store-top150.png" alt="OpenSkill Top 150 storefront with security tier filters" loading="lazy">
+        <figcaption class="hud">Top 150 storefront · security tier filters</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section id="catalog">
+  <div class="wrap sec">
+    <div class="eyebrow hud"><i></i>02 / Curated Lineup</div>
+    <h2 class="display">Top 10 snapshot.</h2>
+    <p class="lead">Live audit, schema v2.0.0. The full 150-repository ranking and the gate rejection ledger are in the catalog audit.</p>
+    <div class="tw"><table>
+      <thead class="hud"><tr><th>Rank</th><th>Repository</th><th>Category</th><th class="r">Score</th><th>Security</th><th class="r">Stars</th><th>License</th></tr></thead>
+      <tbody class="mono">
+        <tr><td class="n">#001</td><td>morluto/rea</td><td>Coding &amp; Dev</td><td class="r">97.3</td><td><span class="tier">VERIFIED 100</span></td><td class="r">484,659</td><td>MIT</td></tr>
+        <tr><td class="n">#002</td><td>Graphify-Labs/graphify</td><td>Coding &amp; Dev</td><td class="r">94.8</td><td><span class="tier">VERIFIED 100</span></td><td class="r">155,401</td><td>Apache-2.0</td></tr>
+        <tr><td class="n">#003</td><td>affaan-m/ECC</td><td>Coding &amp; Dev</td><td class="r">94.3</td><td><span class="tier">VERIFIED 85</span></td><td class="r">313,567</td><td>MIT</td></tr>
+        <tr><td class="n">#004</td><td>career-ops-hq/career-ops</td><td>Productivity</td><td class="r">93.2</td><td><span class="tier">VERIFIED 100</span></td><td class="r">85,753</td><td>MIT</td></tr>
+        <tr><td class="n">#005</td><td>nextlevelbuilder/ui-ux-pro-max-skill</td><td>Design</td><td class="r">93.0</td><td><span class="tier">VERIFIED 100</span></td><td class="r">156,331</td><td>MIT</td></tr>
+        <tr><td class="n">#006</td><td>thedotmack/claude-mem</td><td>Agents</td><td class="r">92.5</td><td><span class="tier">VERIFIED 100</span></td><td class="r">120,871</td><td>Apache-2.0</td></tr>
+        <tr><td class="n">#007</td><td>heygen-com/hyperframes</td><td>Design</td><td class="r">90.3</td><td><span class="tier">VERIFIED 100</span></td><td class="r">93,303</td><td>Apache-2.0</td></tr>
+        <tr><td class="n">#008</td><td>nexu-io/open-design</td><td>Design</td><td class="r">89.5</td><td><span class="tier a">AUDITED 80</span></td><td class="r">110,384</td><td>Apache-2.0</td></tr>
+        <tr><td class="n">#009</td><td>obra/superpowers</td><td>Coding &amp; Dev</td><td class="r">88.3</td><td><span class="tier a">AUDITED 80</span></td><td class="r">330,671</td><td>MIT</td></tr>
+        <tr><td class="n">#010</td><td>mvanhorn/last30days-skill</td><td>Data &amp; AI</td><td class="r">87.7</td><td><span class="tier">VERIFIED 100</span></td><td class="r">78,129</td><td>MIT</td></tr>
+      </tbody>
+    </table></div>
+    <div class="btns"><a class="btn solid" href="./store.html">Browse all 150 &rarr;</a><a class="btn" href="https://github.com/marlonferreira1800-hue/Open-source-Skill/blob/main/docs/CATALOG_AUDIT.md">Catalog audit</a></div>
+  </div>
+</section>
+
+<section id="scoring">
+  <div class="wrap sec">
+    <div class="eyebrow hud"><i></i>03 / Ranking</div>
+    <h2 class="display">Five-factor score.</h2>
+    <p class="lead">Defined in <code>data/curation-policy.json</code>. Every repository gets a 0 to 100 composite from the same weighted formula, with no manual boosts.</p>
+    <div class="weights">
+      <div><span class="hud">Stars</span><span class="bar"><i style="width:25%"></i></span><span class="mono">25%</span></div>
+      <div><span class="hud">Contributions</span><span class="bar"><i style="width:25%"></i></span><span class="mono">25%</span></div>
+      <div><span class="hud">Security hygiene</span><span class="bar"><i style="width:20%"></i></span><span class="mono">20%</span></div>
+      <div><span class="hud">Forks</span><span class="bar"><i style="width:15%"></i></span><span class="mono">15%</span></div>
+      <div><span class="hud">Trust &amp; provenance</span><span class="bar"><i style="width:15%"></i></span><span class="mono">15%</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="gates">
+  <div class="wrap sec">
+    <div class="eyebrow hud"><i></i>04 / 6 Safety Gates</div>
+    <h2 class="display">Built the verified way.</h2>
+    <p class="lead">Out of 429 candidates, 235 passed all six gates and 194 were rejected. Gate 6 gives every skill an auditable security score and tier.</p>
+    <div class="cards">
+      <article><span class="hud num">Gate 01</span><h3>Popularity &amp; adoption</h3><p>Minimum stars and fork signal before a repository is considered.</p></article>
+      <article><span class="hud num">Gate 02</span><h3>License &amp; integrity</h3><p>An OSI-approved license and an inspectable, non-fork source.</p></article>
+      <article><span class="hud num">Gate 03</span><h3>Active maintenance</h3><p>Recent pushes and a healthy contributor base.</p></article>
+      <article><span class="hud num">Gate 04</span><h3>Ecosystem relevance</h3><p>A real skill or registry for Claude Code, Codex, Gemini, Cursor, Antigravity or MCP.</p></article>
+      <article><span class="hud num">Gate 05</span><h3>Trust &amp; provenance</h3><p>Repository maturity, documentation and governance.</p></article>
+      <article><span class="hud num">Gate 06</span><h3>Security &amp; supply chain</h3><p>A 7-item checklist, score at least 55: license, SECURITY.md, no root binaries, inspectable source, activity, tagged releases, established owner.</p></article>
+    </div>
+    <div class="cards two" style="margin-top:1px;border-top:0">
+      <article><span class="hud num">76 skills</span><h3>VERIFIED</h3><p>Security score 85 or higher.</p></article>
+      <article><span class="hud num">71 + 3 skills</span><h3>AUDITED · STANDARD</h3><p>AUDITED 70 to 84. STANDARD 55 to 69.</p></article>
+    </div>
+  </div>
+</section>
+
+<section id="download">
+  <div class="wrap sec">
+    <div class="eyebrow hud"><i></i>05 / Desktop</div>
+    <h2 class="display">Install with a built-in scanner.</h2>
+    <p class="lead">The Tauri 2.0 app downloads each skill into an isolated staging folder, blocks Zip-Slip paths and symlinks, flags compiled binaries and remote-execution patterns, computes a SHA-256 manifest digest, then installs atomically into your agent folder.</p>
+    <div class="dl">
+      <a href="https://github.com/marlonferreira1800-hue/Open-source-Skill/releases/tag/v0.2.0"><span class="hud" style="color:var(--accent-ink)">Windows</span><b>.exe · .msi</b><span class="m">Installers for v0.2.0</span></a>
+      <a href="https://github.com/marlonferreira1800-hue/Open-source-Skill/releases/tag/v0.2.0"><span class="hud" style="color:var(--accent-ink)">macOS</span><b>.dmg</b><span class="m">Installer for v0.2.0</span></a>
+      <a href="https://github.com/marlonferreira1800-hue/Open-source-Skill/releases/tag/v0.2.0"><span class="hud" style="color:var(--accent-ink)">Linux</span><b>.AppImage · .deb · .rpm</b><span class="m">Packages for v0.2.0</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="community" style="border-bottom:0">
+  <div class="wrap sec">
+    <div class="eyebrow hud"><i></i>06 / Community</div>
+    <h2 class="display">Open source, MIT licensed.</h2>
+    <p class="lead">Nominate a skill, report a bug or read the architecture. Everything lives on GitHub.</p>
+    <div class="btns">
+      <a class="btn solid" href="https://github.com/marlonferreira1800-hue/Open-source-Skill">Star on GitHub</a>
+      <a class="btn" href="https://github.com/marlonferreira1800-hue/Open-source-Skill/issues/new/choose">Nominate a skill</a>
+      <a class="btn" href="https://github.com/marlonferreira1800-hue/Open-source-Skill/blob/main/docs/ARCHITECTURE.md">Architecture</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="border-t" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <span class="wordmark" style="font-size:18px">OpenSkill Store</span>
+    <div class="links hud">
+      <a href="./store.html">Store</a>
+      <a href="https://github.com/marlonferreira1800-hue/Open-source-Skill/releases">Releases</a>
+      <a href="https://github.com/marlonferreira1800-hue/Open-source-Skill/blob/main/SECURITY.md">Security</a>
+      <a href="https://github.com/marlonferreira1800-hue/Open-source-Skill/blob/main/LICENSE">MIT</a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
-
