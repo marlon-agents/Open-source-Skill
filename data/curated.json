@@ -1,0 +1,302 @@
+[
+  {
+    "rank": 1,
+    "full_name": "affaan-m/ECC",
+    "category": "Coding & Dev",
+    "skill_score": 98
+  },
+  {
+    "rank": 2,
+    "full_name": "morluto/rea",
+    "category": "Coding & Dev",
+    "skill_score": 97.4
+  },
+  {
+    "rank": 3,
+    "full_name": "Graphify-Labs/graphify",
+    "category": "Coding & Dev",
+    "skill_score": 92.8
+  },
+  {
+    "rank": 4,
+    "full_name": "nextlevelbuilder/ui-ux-pro-max-skill",
+    "category": "Design & Frontend",
+    "skill_score": 91.8
+  },
+  {
+    "rank": 5,
+    "full_name": "thedotmack/claude-mem",
+    "category": "Agents & Orchestration",
+    "skill_score": 91.5
+  },
+  {
+    "rank": 6,
+    "full_name": "nexu-io/open-design",
+    "category": "Design & Frontend",
+    "skill_score": 90.4
+  },
+  {
+    "rank": 7,
+    "full_name": "heygen-com/hyperframes",
+    "category": "Design & Frontend",
+    "skill_score": 88.9
+  },
+  {
+    "rank": 8,
+    "full_name": "sickn33/agentic-awesome-skills",
+    "category": "Agents & Orchestration",
+    "skill_score": 86.8
+  },
+  {
+    "rank": 9,
+    "full_name": "DietrichGebert/ponytail",
+    "category": "Coding & Dev",
+    "skill_score": 86.7
+  },
+  {
+    "rank": 10,
+    "full_name": "addyosmani/agent-skills",
+    "category": "Coding & Dev",
+    "skill_score": 86.6
+  },
+  {
+    "rank": 11,
+    "full_name": "Egonex-AI/Understand-Anything",
+    "category": "Coding & Dev",
+    "skill_score": 86.6
+  },
+  {
+    "rank": 12,
+    "full_name": "github/awesome-copilot",
+    "category": "Coding & Dev",
+    "skill_score": 86.4
+  },
+  {
+    "rank": 13,
+    "full_name": "obra/superpowers",
+    "category": "Coding & Dev",
+    "skill_score": 86.2
+  },
+  {
+    "rank": 14,
+    "full_name": "mvanhorn/last30days-skill",
+    "category": "Productivity & Browser",
+    "skill_score": 85.7
+  },
+  {
+    "rank": 15,
+    "full_name": "alibaba/open-code-review",
+    "category": "Coding & Dev",
+    "skill_score": 85.5
+  },
+  {
+    "rank": 16,
+    "full_name": "tt-a1i/archify",
+    "category": "Design & Frontend",
+    "skill_score": 84.7
+  },
+  {
+    "rank": 17,
+    "full_name": "pbakaus/impeccable",
+    "category": "Design & Frontend",
+    "skill_score": 84.6
+  },
+  {
+    "rank": 18,
+    "full_name": "davila7/claude-code-templates",
+    "category": "Agents & Orchestration",
+    "skill_score": 83.6
+  },
+  {
+    "rank": 19,
+    "full_name": "anthropics/claude-plugins-official",
+    "category": "Agents & Orchestration",
+    "skill_score": 83
+  },
+  {
+    "rank": 20,
+    "full_name": "coreyhaines31/marketingskills",
+    "category": "Productivity & Browser",
+    "skill_score": 82.8
+  },
+  {
+    "rank": 21,
+    "full_name": "cathrynlavery/diagram-design",
+    "category": "Design & Frontend",
+    "skill_score": 82.4
+  },
+  {
+    "rank": 22,
+    "full_name": "K-Dense-AI/scientific-agent-skills",
+    "category": "Data & AI",
+    "skill_score": 81.7
+  },
+  {
+    "rank": 23,
+    "full_name": "Leonxlnx/taste-skill",
+    "category": "Design & Frontend",
+    "skill_score": 81.1
+  },
+  {
+    "rank": 24,
+    "full_name": "EveryInc/compound-engineering-plugin",
+    "category": "Agents & Orchestration",
+    "skill_score": 80.2
+  },
+  {
+    "rank": 25,
+    "full_name": "vercel-labs/skills",
+    "category": "Agents & Orchestration",
+    "skill_score": 79.8
+  },
+  {
+    "rank": 26,
+    "full_name": "NVIDIA/SkillSpector",
+    "category": "Security & Audit",
+    "skill_score": 79.8
+  },
+  {
+    "rank": 27,
+    "full_name": "wshobson/agents",
+    "category": "Agents & Orchestration",
+    "skill_score": 79.7
+  },
+  {
+    "rank": 28,
+    "full_name": "alirezarezvani/claude-skills",
+    "category": "Agents & Orchestration",
+    "skill_score": 79.7
+  },
+  {
+    "rank": 29,
+    "full_name": "anthropics/skills",
+    "category": "Agents & Orchestration",
+    "skill_score": 79.5
+  },
+  {
+    "rank": 30,
+    "full_name": "AgriciDaniel/claude-seo",
+    "category": "Productivity & Browser",
+    "skill_score": 78.9
+  },
+  {
+    "rank": 31,
+    "full_name": "zhaoxuya520/reverse-skill",
+    "category": "Security & Audit",
+    "skill_score": 78.5
+  },
+  {
+    "rank": 32,
+    "full_name": "VoltAgent/awesome-agent-skills",
+    "category": "Agents & Orchestration",
+    "skill_score": 78.2
+  },
+  {
+    "rank": 33,
+    "full_name": "OthmanAdi/planning-with-files",
+    "category": "Agents & Orchestration",
+    "skill_score": 78
+  },
+  {
+    "rank": 34,
+    "full_name": "virgiliojr94/book-to-skill",
+    "category": "Docs & Content",
+    "skill_score": 77.5
+  },
+  {
+    "rank": 35,
+    "full_name": "ayghri/i-have-adhd",
+    "category": "Productivity & Browser",
+    "skill_score": 77
+  },
+  {
+    "rank": 36,
+    "full_name": "backnotprop/plannotator",
+    "category": "Coding & Dev",
+    "skill_score": 76.8
+  },
+  {
+    "rank": 37,
+    "full_name": "microsoft/SkillOpt",
+    "category": "Agents & Orchestration",
+    "skill_score": 76.7
+  },
+  {
+    "rank": 38,
+    "full_name": "blader/humanizer",
+    "category": "Docs & Content",
+    "skill_score": 76.4
+  },
+  {
+    "rank": 39,
+    "full_name": "obsidianmd/obsidian-skills",
+    "category": "Docs & Content",
+    "skill_score": 76.2
+  },
+  {
+    "rank": 40,
+    "full_name": "VoltAgent/awesome-openclaw-skills",
+    "category": "Agents & Orchestration",
+    "skill_score": 76.2
+  },
+  {
+    "rank": 41,
+    "full_name": "Yuan1z0825/nature-skills",
+    "category": "Data & AI",
+    "skill_score": 76
+  },
+  {
+    "rank": 42,
+    "full_name": "elementalsouls/Claude-BugHunter",
+    "category": "Security & Audit",
+    "skill_score": 75.9
+  },
+  {
+    "rank": 43,
+    "full_name": "iOfficeAI/OfficeCLI",
+    "category": "Docs & Content",
+    "skill_score": 75.1
+  },
+  {
+    "rank": 44,
+    "full_name": "shanraisshan/claude-code-best-practice",
+    "category": "Coding & Dev",
+    "skill_score": 74.9
+  },
+  {
+    "rank": 45,
+    "full_name": "Nutlope/hallmark",
+    "category": "Design & Frontend",
+    "skill_score": 74.8
+  },
+  {
+    "rank": 46,
+    "full_name": "genspark-ai/genoffice",
+    "category": "Docs & Content",
+    "skill_score": 74.5
+  },
+  {
+    "rank": 47,
+    "full_name": "wanshuiyin/Auto-claude-code-research-in-sleep",
+    "category": "Data & AI",
+    "skill_score": 74.1
+  },
+  {
+    "rank": 48,
+    "full_name": "teng-lin/notebooklm-py",
+    "category": "Data & AI",
+    "skill_score": 73.8
+  },
+  {
+    "rank": 49,
+    "full_name": "larksuite/cli",
+    "category": "Productivity & Browser",
+    "skill_score": 73.8
+  },
+  {
+    "rank": 50,
+    "full_name": "google/elephant-goldfish-model",
+    "category": "Data & AI",
+    "skill_score": 72.9
+  }
+]

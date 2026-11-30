@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="36%" r="80%">
+      <stop offset="0%" stop-color="#121612"/>
+      <stop offset="100%" stop-color="#0a0d0b"/>
+    </radialGradient>
+  </defs>
+
+  <!-- App icon background -->
+  <rect width="512" height="512" rx="116" fill="url(#bg)"/>
+  <rect x="12" y="12" width="488" height="488" rx="106" fill="none" stroke="#1c221b" stroke-width="2"/>
+
+  <!-- Ground shadow -->
+  <ellipse cx="256" cy="408" rx="154" ry="13" fill="#000000" opacity="0.45"/>
+
+  <!-- OpenSkill geometric mark -->
+  <g transform="translate(36, 36) scale(0.86)">
+    <rect x="56" y="368" width="400" height="22" rx="11" fill="#3f6212"/>
+    <rect x="116" y="252" width="280" height="22" rx="11" fill="#27400b"/>
+    <rect x="64" y="196" width="96" height="148" rx="22" fill="#3f6212"/>
+    <rect x="90" y="228" width="44" height="12" rx="6" fill="#a3e635" opacity="0.55"/>
+    <rect x="90" y="254" width="30" height="12" rx="6" fill="#a3e635" opacity="0.35"/>
+    <rect x="352" y="196" width="96" height="148" rx="22" fill="#3f6212"/>
+    <rect x="378" y="228" width="44" height="12" rx="6" fill="#a3e635" opacity="0.55"/>
+    <rect x="378" y="254" width="30" height="12" rx="6" fill="#a3e635" opacity="0.35"/>
+    <rect x="176" y="128" width="160" height="216" rx="30" fill="#a3e635"/>
+    <path d="M286 174 L292 192 L308 198 L292 204 L286 222 L280 204 L264 198 L280 192 Z" fill="#0a0d0b"/>
+    <path d="M206 228 L244 260 L206 292" fill="none" stroke="#0a0d0b" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="256" y="280" width="46" height="18" rx="9" fill="#0a0d0b"/>
+  </g>
+</svg>

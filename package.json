@@ -1,0 +1,39 @@
+{
+  "name": "open-source-skill",
+  "version": "0.1.0",
+  "description": "OpenSkill — Curated Top 50 Open-Source AI Agent Skill Repositories Store powered by GitHub metrics and transparent weighted scoring",
+  "homepage": "https://marlonferreira1800-hue.github.io/Open-source-Skill/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/marlonferreira1800-hue/Open-source-Skill.git"
+  },
+  "bugs": {
+    "url": "https://github.com/marlonferreira1800-hue/Open-source-Skill/issues"
+  },
+  "license": "MIT",
+  "keywords": [
+    "open-source",
+    "openskill",
+    "ai-agents",
+    "agent-skills",
+    "skill-md",
+    "claude-skills",
+    "codex-skills",
+    "gemini-skills",
+    "cursor-skills",
+    "mcp"
+  ],
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 1421",
+    "build": "vite build && node scripts/copy-assets.mjs",
+    "preview": "vite preview --port 4173",
+    "catalog:update": "node scripts/fetch-top50.mjs"
+  },
+  "devDependencies": {
+    "vite": "^8.4.0"
+  },
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  }
+}

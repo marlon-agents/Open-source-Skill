@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <!-- Skill command bus / rail -->
+  <rect x="56" y="368" width="400" height="22" rx="11" fill="#3f6212"/>
+  <!-- Connector spine linking modular skill blocks -->
+  <rect x="116" y="252" width="280" height="22" rx="11" fill="#27400b"/>
+  <!-- Left flanking skill module -->
+  <rect x="64" y="196" width="96" height="148" rx="22" fill="#3f6212"/>
+  <rect x="90" y="228" width="44" height="12" rx="6" fill="#a3e635" opacity="0.55"/>
+  <rect x="90" y="254" width="30" height="12" rx="6" fill="#a3e635" opacity="0.35"/>
+  <!-- Right flanking skill module -->
+  <rect x="352" y="196" width="96" height="148" rx="22" fill="#3f6212"/>
+  <rect x="378" y="228" width="44" height="12" rx="6" fill="#a3e635" opacity="0.55"/>
+  <rect x="378" y="254" width="30" height="12" rx="6" fill="#a3e635" opacity="0.35"/>
+  <!-- Center hero skill tile -->
+  <rect x="176" y="128" width="160" height="216" rx="30" fill="#a3e635"/>
+  <!-- AI Skill spark (top-right inside hero tile) -->
+  <path d="M286 174 L292 192 L308 198 L292 204 L286 222 L280 204 L264 198 L280 192 Z" fill="#0a0d0b"/>
+  <!-- CLI agent prompt (>_) -->
+  <path d="M206 228 L244 260 L206 292" fill="none" stroke="#0a0d0b" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="256" y="280" width="46" height="18" rx="9" fill="#0a0d0b"/>
+</svg>

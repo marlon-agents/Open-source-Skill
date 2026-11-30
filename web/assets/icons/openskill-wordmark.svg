@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 64" width="400" height="64">
+  <g transform="translate(4, 2) scale(0.117)">
+    <rect x="56" y="368" width="400" height="22" rx="11" fill="#3f6212"/>
+    <rect x="116" y="252" width="280" height="22" rx="11" fill="#27400b"/>
+    <rect x="64" y="196" width="96" height="148" rx="22" fill="#3f6212"/>
+    <rect x="352" y="196" width="96" height="148" rx="22" fill="#3f6212"/>
+    <rect x="176" y="128" width="160" height="216" rx="30" fill="#a3e635"/>
+    <path d="M286 174 L292 192 L308 198 L292 204 L286 222 L280 204 L264 198 L280 192 Z" fill="#0a0d0b"/>
+    <path d="M206 228 L244 260 L206 292" fill="none" stroke="#0a0d0b" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="256" y="280" width="46" height="18" rx="9" fill="#0a0d0b"/>
+  </g>
+
+  <text x="76" y="42" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="26" font-weight="700" fill="#f4f4f5" letter-spacing="4">OPENSKILL</text>
+</svg>

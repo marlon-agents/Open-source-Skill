@@ -1,0 +1,42 @@
+[
+  {
+    "id": "coding-dev",
+    "name": "Coding & Dev",
+    "description": "Software engineering, debugging, testing, code review, and IDE skill packs"
+  },
+  {
+    "id": "agents-orchestration",
+    "name": "Agents & Orchestration",
+    "description": "Multi-agent workflows, skill registries, CLI installers, and orchestration frameworks"
+  },
+  {
+    "id": "data-ai",
+    "name": "Data & AI",
+    "description": "Data engineering, ML pipelines, scientific research, RAG, and context engineering skills"
+  },
+  {
+    "id": "security-audit",
+    "name": "Security & Audit",
+    "description": "AppSec auditing, vulnerability analysis, compliance, and defensive security skills"
+  },
+  {
+    "id": "design-frontend",
+    "name": "Design & Frontend",
+    "description": "UI/UX craft, React, CSS/Tailwind, motion graphics, and web quality skills"
+  },
+  {
+    "id": "docs-content",
+    "name": "Docs & Content",
+    "description": "Technical writing, Office/PDF/DOCX automation, knowledge bases, and publishing skills"
+  },
+  {
+    "id": "devops-cloud",
+    "name": "DevOps & Cloud",
+    "description": "Infrastructure, cloud platforms, Docker/Kubernetes, Git workflows, and CI/CD skills"
+  },
+  {
+    "id": "productivity-browser",
+    "name": "Productivity & Browser",
+    "description": "Browser automation, Playwright, marketing, PM workflows, and personal productivity skills"
+  }
+]

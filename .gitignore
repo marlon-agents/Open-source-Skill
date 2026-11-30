@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Frontend build output
+dist/
+dist-ssr/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Environment & logs
+.env
+.env.*
+*.log
+npm-debug.log*
+
+# Test & QA artifacts
+playwright-report/
+test-results/
+
+# IDE / Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS specific
+.DS_Store
+Thumbs.db

@@ -1,0 +1,287 @@
+{
+  "version": 1,
+  "description": "Official 5-Gate Curation, Security & Ranking Policy for OpenSkill (Top 50 Open-Source AI Agent Skill Repositories).",
+  "thresholds": {
+    "curated": {
+      "target_count": 50,
+      "min_stars": 200,
+      "min_forks": 10,
+      "min_repo_age_days": 30,
+      "min_owner_age_days": 90,
+      "min_contributors": 1,
+      "max_inactive_push_days": 240,
+      "max_per_category": 14,
+      "recent_commits_window_days": 90
+    },
+    "live_search": {
+      "min_stars": 50,
+      "min_repo_age_days": 14,
+      "max_inactive_push_days": 365
+    }
+  },
+  "scoring_weights": {
+    "stars": 0.30,
+    "forks": 0.20,
+    "contributions": 0.30,
+    "trust": 0.20
+  },
+  "criteria": {
+    "gates": [
+      "Gate 1 — Real Popularity & Maturity: >= 200 stars, >= 10 forks, repository age >= 30 days, owner account age >= 90 days.",
+      "Gate 2 — Active Maintenance & Community: non-fork, non-archived, non-disabled, pushed within 240 days, >= 1 contributor.",
+      "Gate 3 — Security & License Hygiene: OSI/approved license (or verified canonical skill org), zero malware/bypass/spam indicators.",
+      "Gate 4 — Verified AI Agent Skill Structure: Git tree contains SKILL.md, skills/ directories, agent skill manifests (.claude-plugin, skills.json), or verified skill CLI/registry.",
+      "Gate 5 — Weighted Composite Ranking & Category Diversity: 0-100 score (Stars 30%, Forks 20%, Contributions & Activity 30%, Trust & Skill Quality 20%), max 14 per category."
+    ],
+    "subscores": {
+      "stars": "Log-scaled stargazers_count (0-100; 100 stars ~0, 1k ~29, 10k ~57, 50k ~77, 300k+ ~100).",
+      "forks": "Log-scaled forks_count (0-100; 10 forks ~0, 100 ~28, 1k ~56, 5k ~75, 40k+ ~100).",
+      "contributions": "Contributors count log-scaled (45 pts) + 90-day recent commit velocity (25 pts) + push recency (20 pts) + watchers & issues engagement (10 pts).",
+      "trust": "OSI/approved license (25 pts) + verified SKILL.md & manifest structure (30 pts) + repo age & non-fork maturity (20 pts) + SECURITY.md, org governance & docs (25 pts)."
+    }
+  },
+  "osi_licenses": [
+    "MIT",
+    "Apache-2.0",
+    "GPL-2.0",
+    "GPL-2.0-only",
+    "GPL-2.0-or-later",
+    "GPL-3.0",
+    "GPL-3.0-only",
+    "GPL-3.0-or-later",
+    "LGPL-2.1",
+    "LGPL-2.1-only",
+    "LGPL-2.1-or-later",
+    "LGPL-3.0",
+    "LGPL-3.0-only",
+    "LGPL-3.0-or-later",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "MPL-2.0",
+    "ISC",
+    "Unlicense",
+    "Zlib",
+    "EUPL-1.2",
+    "AGPL-3.0",
+    "AGPL-3.0-only",
+    "AGPL-3.0-or-later",
+    "BSL-1.0",
+    "CC0-1.0",
+    "0BSD"
+  ],
+  "allowed_licenses": [
+    "MIT",
+    "Apache-2.0",
+    "GPL-2.0",
+    "GPL-2.0-only",
+    "GPL-2.0-or-later",
+    "GPL-3.0",
+    "GPL-3.0-only",
+    "GPL-3.0-or-later",
+    "LGPL-2.1",
+    "LGPL-2.1-only",
+    "LGPL-2.1-or-later",
+    "LGPL-3.0",
+    "LGPL-3.0-only",
+    "LGPL-3.0-or-later",
+    "BSD-2-Clause",
+    "BSD-3-Clause",
+    "MPL-2.0",
+    "ISC",
+    "Unlicense",
+    "Zlib",
+    "EUPL-1.2",
+    "AGPL-3.0",
+    "AGPL-3.0-only",
+    "AGPL-3.0-or-later",
+    "BSL-1.0",
+    "CC0-1.0",
+    "0BSD",
+    "CC-BY-4.0",
+    "CC-BY-SA-4.0"
+  ],
+  "skill_manifest_files": [
+    "SKILL.md",
+    ".claude-plugin/marketplace.json",
+    ".claude-plugin/plugin.json",
+    "skills.json",
+    "skills-lock.json",
+    "skills.yaml",
+    "skill.json",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "GEMINI.md"
+  ],
+  "blocked_repos": [
+    "Alishahryar1/free-claude-code",
+    "code-yeongyu/oh-my-openagent",
+    "Snailclimb/JavaGuide",
+    "Ebazhanov/linkedin-skill-assessments-quizzes",
+    "langgenius/dify",
+    "lobehub/lobehub",
+    "jeecgboot/JeecgBoot",
+    "kubesphere/kubesphere",
+    "eclipse-theia/theia",
+    "alibaba/nacos",
+    "alibaba/zvec",
+    "wasp-lang/open-saas",
+    "flipped-aurora/gin-vue-admin",
+    "CherryHQ/cherry-studio",
+    "farion1231/cc-switch",
+    "liyupi/ai-guide",
+    "reactive-resume/reactive-resume",
+    "pascalorg/editor",
+    "google-gemini/gemini-cli",
+    "cline/cline",
+    "continuedev/continue",
+    "nanocoai/nanoclaw",
+    "agentscope-ai/QwenPaw",
+    "zhayujie/CowAgent",
+    "eigent-ai/eigent",
+    "iOfficeAI/AionUi",
+    "NanmiCoder/cc-haha",
+    "topoteretes/cognee",
+    "NevaMind-AI/memU",
+    "paperclipai/paperclip",
+    "OpenMontageInc/OpenMontage",
+    "Shubhamsaboo/awesome-llm-apps",
+    "dreammis/social-auto-upload",
+    "yikart/AiToEarn",
+    "freestylefly/awesome-gpt-image-2",
+    "JCodesMore/ai-website-cloner-template",
+    "citrolabs/ego-lite",
+    "poteto/hiring-without-whiteboards",
+    "hiddify/hiddify-app",
+    "2dust/v2rayNG"
+  ],
+  "blocked_keywords": [
+    "crack",
+    "keygen",
+    "warez",
+    "stealer",
+    "ransomware",
+    "rootkit",
+    "botnet",
+    "aimbot",
+    "wallhack",
+    "spoofer",
+    "free-claude",
+    "free-gpt",
+    "unlimited-api",
+    "credential-harvester",
+    "wallet-drainer",
+    "v2ray",
+    "shadowsocks",
+    "sing-box",
+    "clash-meta",
+    "mihomo",
+    "hiring-without",
+    "linkedin-skill-assessments",
+    "interview guide",
+    "interview-prep"
+  ],
+  "blocked_name_and_topic_keywords": [
+    "bypass",
+    "paywall",
+    "keylogger",
+    "bruteforce",
+    "brute-force",
+    "ddos",
+    "phishing",
+    "cheat-engine",
+    "auto-clicker",
+    "proxy-manager",
+    "saas-boilerplate",
+    "low-code-platform",
+    "kubernetes-platform",
+    "resume-builder"
+  ],
+  "non_skill_keywords": [
+    "react-component",
+    "css-framework",
+    "ui-library",
+    "font-family",
+    "nerd-font",
+    "quiz-answers",
+    "exam-answers",
+    "time-series database",
+    "vector database",
+    "web-to-desktop"
+  ],
+  "manual_allowlist_overrides": [
+    {
+      "id": "anthropics/skills",
+      "category": "Agents & Orchestration",
+      "allow_missing_license": true,
+      "is_canonical_skill_repo": true
+    },
+    {
+      "id": "vercel-labs/agent-skills",
+      "category": "Design & Frontend",
+      "allow_missing_license": true,
+      "is_canonical_skill_repo": true
+    },
+    {
+      "id": "openai/skills",
+      "category": "Agents & Orchestration",
+      "allow_missing_license": true,
+      "is_canonical_skill_repo": true
+    },
+    {
+      "id": "remotion-dev/skills",
+      "category": "Design & Frontend",
+      "allow_missing_license": true,
+      "is_canonical_skill_repo": true
+    },
+    {
+      "id": "ComposioHQ/awesome-claude-skills",
+      "category": "Agents & Orchestration",
+      "allow_missing_license": true,
+      "is_canonical_skill_repo": true
+    },
+    {
+      "id": "hesreallyhim/awesome-claude-code",
+      "category": "Agents & Orchestration",
+      "allow_missing_license": true,
+      "is_canonical_skill_repo": true
+    },
+    {
+      "id": "vercel-labs/skills",
+      "category": "Agents & Orchestration",
+      "is_canonical_skill_repo": true
+    },
+    {
+      "id": "VoltAgent/awesome-agent-skills",
+      "category": "Agents & Orchestration",
+      "is_canonical_skill_repo": true
+    },
+    {
+      "id": "VoltAgent/awesome-openclaw-skills",
+      "category": "Agents & Orchestration",
+      "is_canonical_skill_repo": true
+    },
+    {
+      "id": "github/awesome-copilot",
+      "category": "Coding & Dev",
+      "is_canonical_skill_repo": true
+    },
+    {
+      "id": "travisvn/awesome-claude-skills",
+      "category": "Agents & Orchestration",
+      "allow_missing_license": true,
+      "is_canonical_skill_repo": true
+    },
+    {
+      "id": "BehiSecc/awesome-claude-skills",
+      "category": "Agents & Orchestration",
+      "allow_missing_license": true,
+      "is_canonical_skill_repo": true
+    },
+    {
+      "id": "composio-community/awesome-codex-skills",
+      "category": "Agents & Orchestration",
+      "allow_missing_license": true,
+      "is_canonical_skill_repo": true
+    }
+  ]
+}

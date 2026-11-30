@@ -1,0 +1,64 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  frontend:
+    name: Frontend Build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Verify build artifacts
+        run: |
+          test -f dist/index.html
+          test -f dist/data/catalog-seed.json
+          test -f dist/data/categories.json
+          test -f dist/assets/icons/openskill-mark.svg
+
+  catalog-check:
+    name: Catalog & Script Integrity
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Syntax check scripts
+        run: |
+          node --check scripts/copy-assets.mjs
+          node --check scripts/fetch-top50.mjs
+      - name: Validate Top 50 catalog JSON integrity
+        run: |
+          node -e "
+          import('node:fs').then(({ readFileSync }) => {
+            const curated = JSON.parse(readFileSync('data/curated.json', 'utf8'));
+            const seed = JSON.parse(readFileSync('data/catalog-seed.json', 'utf8'));
+            const categories = JSON.parse(readFileSync('data/categories.json', 'utf8'));
+            const policy = JSON.parse(readFileSync('data/curation-policy.json', 'utf8'));
+            const items = Array.isArray(seed.items) ? seed.items : seed;
+            const curatedList = Array.isArray(curated.items) ? curated.items : curated;
+            if (!Array.isArray(curatedList) || curatedList.length !== 50) throw new Error('curated.json must have 50 items');
+            if (!Array.isArray(items) || items.length !== 50) throw new Error('catalog-seed.json must have 50 items');
+            if (!Array.isArray(categories) || categories.length === 0) throw new Error('categories.json empty');
+            if (!policy || typeof policy !== 'object') throw new Error('curation-policy.json invalid');
+            const names = new Set();
+            items.forEach((it, idx) => {
+              const name = it.repo?.full_name;
+              if (!name || names.has(name)) throw new Error('Duplicate or missing repo at index ' + idx);
+              names.add(name);
+              if (it.rank !== idx + 1) throw new Error('Invalid rank sequence at ' + name);
+              if (it.repo.fork || it.repo.archived) throw new Error('Fork/archived repo present: ' + name);
+            });
+            console.log('Catalog check passed: 50 unique verified skill repos');
+          });
+          "
